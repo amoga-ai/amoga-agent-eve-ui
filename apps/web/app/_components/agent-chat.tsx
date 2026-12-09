@@ -41,6 +41,7 @@ import {
   saveClientChatSnapshot,
 } from "@/lib/chat/persistence-client";
 import type { ActiveChat, SetupStatus } from "@/lib/chat/types";
+import { AgentSelector } from "@/components/chat/agent-selector";
 
 export type DraftHandlers = {
   readonly clearDraft: () => void;
@@ -924,6 +925,7 @@ export function ComposerFooterControls({ setupStatus }: { readonly setupStatus: 
 
   return (
     <div className="flex min-w-0 max-w-full items-center gap-1.5 overflow-hidden">
+      <AgentSelector />
       <ComposerHint setupStatus={setupStatus} />
       {setupStatus.connectionsAvailable ? (
         <IntegrationsMenu
