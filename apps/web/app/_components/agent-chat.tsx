@@ -124,7 +124,7 @@ export function AgentChatSession({
   // Events, cursors, snapshots and pending messages must reach storage in stream order.
   const persist = useCallback((write: () => Promise<void>) => {
     const pending = persistenceRef.current.then(write);
-    persistenceRef.current = pending.catch(() => {});
+    persistenceRef.current = pending.catch(() => { });
     return pending;
   }, []);
 
@@ -227,6 +227,9 @@ export function AgentChatSession({
   latestSnapshotRef.current = agent;
   // Save phase boundaries, not each progress or optimistic-only update. Commands resolve on
   // acceptance; a pause or completed catch-up is observed through shared state.
+  const lastPersistedKeyRef = useRef<string | null>(null);
+  // Save phase boundaries, not each progress or optimistic-only update. Commands resolve on
+  // acceptance; a pause or completed catch-up is observed through shared state.
   useEffect(() => {
     const snapshot = latestSnapshotRef.current;
     if (
@@ -242,6 +245,10 @@ export function AgentChatSession({
       snapshot.error === undefined
     )
       return;
+    // Skip if this exact snapshot was already saved; re-saving re-renders and loops.
+    const key = `${activeChatIdRef.current}:${snapshot.events.length}:${snapshot.status}:${activity(snapshot.view).kind}`;
+    if (lastPersistedKeyRef.current === key) return;
+    lastPersistedKeyRef.current = key;
     void persistSnapshot(snapshot);
   }, [agent.status, currentActivity.kind, persistSnapshot]);
   const isBusy =
@@ -374,7 +381,7 @@ export function AgentChatSession({
         const chatId = activeChatIdRef.current;
 
         if (chatId) {
-          void persist(() => clearClientChatPendingMessage(storageMode, chatId)).catch(() => {});
+          void persist(() => clearClientChatPendingMessage(storageMode, chatId)).catch(() => { });
         }
         restoreAfterFailedSend();
         return;
@@ -412,7 +419,7 @@ export function AgentChatSession({
           return;
         }
 
-        void persist(() => clearClientChatPendingMessage(storageMode, chatId)).catch(() => {});
+        void persist(() => clearClientChatPendingMessage(storageMode, chatId)).catch(() => { });
         restoreAfterFailedSend(error instanceof Error ? error.message : "Failed to send message.");
       }
     },
