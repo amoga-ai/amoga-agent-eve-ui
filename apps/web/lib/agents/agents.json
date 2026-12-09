@@ -5,7 +5,7 @@
     "description": "Warehouse SQL and WooCommerce reports",
     "url": "http://localhost:2000",
     "urlEnv": "AGENT_DATA_ANALYST_URL",
-    "auth": { "type": "none" }
+    "auth": { "type": "basic", "userEnv": "ANALYST_USER", "passwordEnv": "ANALYST_PASSWORD" }
   },
   {
     "id": "personal",
@@ -13,6 +13,22 @@
     "description": "Personal assistant template",
     "url": "http://localhost:2001",
     "urlEnv": "AGENT_PERSONAL_URL",
-    "auth": { "type": "none" }
+    "auth": { "type": "basic", "userEnv": "PERSONAL_AGENT_USER", "passwordEnv": "PERSONAL_AGENT_PASSWORD" }
+  },
+  {
+    "id": "company-brain",
+    "name": "Company Brain",
+    "description": "Company knowledge, memory and skills",
+    "url": "http://localhost:2002",
+    "urlEnv": "AGENT_COMPANY_BRAIN_URL",
+    "auth": { "type": "basic", "userEnv": "COMPANY_BRAIN_USER", "passwordEnv": "COMPANY_BRAIN_PASSWORD" }
+  },
+  {
+    "id": "commerce",
+    "name": "Commerce Agent",
+    "description": "Shopping assistant: products, carts, price watches",
+    "url": "http://localhost:2003",
+    "urlEnv": "AGENT_COMMERCE_URL",
+    "auth": { "type": "basic", "userEnv": "COMMERCE_AGENT_USER", "passwordEnv": "COMMERCE_AGENT_PASSWORD" }
   }
 ]

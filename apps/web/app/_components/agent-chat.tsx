@@ -211,7 +211,7 @@ export function AgentChatSession({
     baseUrl: `/agents/${agentId}`,
     initialEvents: activeChat?.events ?? [],
     initialSession: activeChat?.session,
-    onEvent: persistStreamEvent,
+    // onEvent: persistStreamEvent,
     onSessionChange(session) {
       if (session) void persistSessionState(session);
     },

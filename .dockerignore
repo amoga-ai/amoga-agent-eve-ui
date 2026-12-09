@@ -1,0 +1,7 @@
+node_modules
+.next
+apps/web/.next
+.eve
+.output
+.env*
+apps/web/.env*
