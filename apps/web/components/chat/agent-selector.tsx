@@ -21,9 +21,9 @@ export function AgentSelector() {
   useEffect(() => {
     let cancelled = false;
     fetch("/api/agents")
-      .then((response) => response.json())
-      .then((list: AgentSummary[]) => {
-        if (!cancelled) setAgents(list);
+      .then((response) => (response.ok ? response.json() : []))
+      .then((list: unknown) => {
+        if (!cancelled && Array.isArray(list)) setAgents(list as AgentSummary[]);
       })
       .catch(() => {});
     return () => {
