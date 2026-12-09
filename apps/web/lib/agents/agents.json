@@ -1,0 +1,18 @@
+[
+  {
+    "id": "data-analyst",
+    "name": "Data Analyst",
+    "description": "Warehouse SQL and WooCommerce reports",
+    "url": "http://localhost:2000",
+    "urlEnv": "AGENT_DATA_ANALYST_URL",
+    "auth": { "type": "none" }
+  },
+  {
+    "id": "personal",
+    "name": "Personal Agent",
+    "description": "Personal assistant template",
+    "url": "http://localhost:2001",
+    "urlEnv": "AGENT_PERSONAL_URL",
+    "auth": { "type": "none" }
+  }
+]

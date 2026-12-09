@@ -73,6 +73,7 @@ function isAbortError(error: unknown) {
 }
 
 export function AgentChatSession({
+  agentId,
   activeChat,
   chatId,
   emptyComposer,
@@ -81,6 +82,7 @@ export function AgentChatSession({
   onControllerChange,
   pendingUserMessage,
 }: {
+  readonly agentId: string;
   readonly activeChat: ActiveChat | null;
   readonly chatId?: string | null;
   readonly emptyComposer?: ReactNode;
@@ -205,6 +207,7 @@ export function AgentChatSession({
   );
 
   const agent = useEveAgent({
+    baseUrl: `/agents/${agentId}`,
     initialEvents: activeChat?.events ?? [],
     initialSession: activeChat?.session,
     onEvent: persistStreamEvent,

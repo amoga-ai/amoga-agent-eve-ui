@@ -23,6 +23,12 @@ import {
 } from "@/lib/chat/provisional-chat";
 import { createClientChat, getClientChat } from "@/lib/chat/persistence-client";
 import type { ActiveChat, SetupStatus } from "@/lib/chat/types";
+import {
+  getChatAgentId,
+  setChatAgentId,
+  setSelectedAgentId,
+  useSelectedAgentId,
+} from "@/lib/agents/selected-agent";
 
 const IDLE_CONTROLLER_STATUS: AgentChatControllerStatus = {
   isBusy: false,
@@ -54,6 +60,16 @@ export function SessionChatPage({
   const router = useRouter();
   const toastError = clientError && dismissedError !== clientError ? clientError : null;
   const isLoadingChat = !activeChat;
+  const selectedAgentId = useSelectedAgentId();
+  const selectedAgentRef = useRef(selectedAgentId);
+  selectedAgentRef.current = selectedAgentId;
+  const agentId = getChatAgentId(chatId) ?? selectedAgentId;
+
+  useEffect(() => {
+    const bound = getChatAgentId(chatId);
+    if (!bound) setChatAgentId(chatId, selectedAgentRef.current);
+    else if (bound !== selectedAgentRef.current) setSelectedAgentId(bound);
+  }, [chatId]);
 
   useEffect(() => {
     currentChatIdRef.current = chatId;
@@ -376,6 +392,7 @@ export function SessionChatPage({
       ) : null}
 
       <AgentChatSession
+        agentId={agentId}
         activeChat={activeChat}
         chatId={chatId}
         key={sessionInstanceKey}
