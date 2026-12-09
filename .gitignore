@@ -2,6 +2,7 @@ node_modules
 .env*
 !.env.example
 .eve
+.env.local
 .vercel
 .workflow-data
 .next
