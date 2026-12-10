@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import "@/styles/ui-sdk/tokens.css";
 import "@/styles/ui-sdk/base.css";
 import "@/styles/ui-sdk/button.css";
+import { syncSelectedAgent } from "@/lib/agents/selected-agent";
 
 type AgentSummary = {
   id: string;
@@ -31,7 +32,8 @@ export function AgentWelcome({
       .then((list: unknown) => {
         if (!active || !Array.isArray(list)) return;
         const agents = list as AgentSummary[];
-        setAgent((agentId ? agents.find((item) => item.id === agentId) : agents[0]) ?? null);
+        syncSelectedAgent(agents.map((item) => item.id));
+        setAgent(agents.find((item) => item.id === agentId) ?? agents[0] ?? null);
       })
       .catch(() => {});
     return () => {

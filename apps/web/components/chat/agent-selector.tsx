@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { setSelectedAgentId, useSelectedAgentId } from "@/lib/agents/selected-agent";
+import { setSelectedAgentId, useSelectedAgentId, syncSelectedAgent } from "@/lib/agents/selected-agent";
 import type { AgentSummary } from "@/lib/agents/registry";
 
 export function AgentSelector() {
@@ -23,7 +23,10 @@ export function AgentSelector() {
     fetch("/api/agents")
       .then((response) => (response.ok ? response.json() : []))
       .then((list: unknown) => {
-        if (!cancelled && Array.isArray(list)) setAgents(list as AgentSummary[]);
+        if (cancelled || !Array.isArray(list)) return;
+        const agents = list as AgentSummary[];
+        setAgents(agents);
+        syncSelectedAgent(agents.map((agent) => agent.id));
       })
       .catch(() => {});
     return () => {

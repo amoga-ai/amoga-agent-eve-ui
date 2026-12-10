@@ -55,3 +55,18 @@ export function setChatAgentId(chatId: string, agentId: string) {
     localStorage.setItem(CHAT_AGENTS_KEY, JSON.stringify(map));
   } catch {}
 }
+
+function readStored(): string | null {
+  try {
+    return localStorage.getItem(SELECTED_KEY);
+  } catch {
+    return null;
+  }
+}
+
+// Keeps the selection valid: if the saved agent isn't in the settings, pick the first (default) agent.
+export function syncSelectedAgent(agentIds: readonly string[]) {
+  if (agentIds.length === 0) return;
+  const current = readStored();
+  if (!current || !agentIds.includes(current)) setSelectedAgentId(agentIds[0]!);
+}

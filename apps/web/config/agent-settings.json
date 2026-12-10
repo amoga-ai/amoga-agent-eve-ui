@@ -25,7 +25,10 @@
           "Baggage allowance for United economy?"
         ]
       },
-      "allowedUsers": ["*"]
+      "allowedUsers": ["*"],
+      "apiKeys": [
+        { "label": "Test client", "keyEnv": "FLIGHT_API_KEY_TEST" }
+      ]
     }
   ]
 }

@@ -14,6 +14,7 @@ import { getChatMessageLengthError } from "@/lib/chat/limits";
 import { createProvisionalChatId, writePendingChatMessage } from "@/lib/chat/provisional-chat";
 import type { SetupStatus } from "@/lib/chat/types";
 import { AgentWelcome } from "@/components/chat/agent-welcome";
+import { useSelectedAgentId } from "@/lib/agents/selected-agent";
 
 const IDLE_CONTROLLER_STATUS: AgentChatControllerStatus = {
   isBusy: false,
@@ -23,6 +24,7 @@ const IDLE_CONTROLLER_STATUS: AgentChatControllerStatus = {
 
 export function HomeChatPage() {
   const { requestSignIn, setActiveChatId, setupStatus, viewer } = useChatShell();
+  const selectedAgentId = useSelectedAgentId();
   const [draft, setDraft] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [clientError, setClientError] = useState<string | null>(null);
@@ -131,7 +133,7 @@ export function HomeChatPage() {
       <div className="flex min-h-0 flex-1 flex-col justify-between px-4 pt-8 pb-4 sm:px-6 sm:pb-6">
         <div className="flex min-h-0 flex-1 items-center justify-center pb-20 sm:pb-[12vh]">
           <div className="w-full max-w-2xl space-y-5 sm:space-y-7 md:space-y-8">
-            <AgentWelcome name={viewer?.name} onPick={handleSubmit} />
+            <AgentWelcome agentId={selectedAgentId} name={viewer?.name} onPick={handleSubmit} />
             <ChatComposer
               autoFocus
               disabled={composerDisabled}

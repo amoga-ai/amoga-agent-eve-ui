@@ -1,5 +1,6 @@
 import { hasChatSession } from "@/lib/agents/require-session";
 import { agentAuthHeader, agentBaseUrl, getAgent } from "@/lib/agents/registry";
+import { hasValidAgentKey } from "@/lib/agents/settings";
 
 type Context = { params: Promise<{ agentId: string; path: string[] }> };
 
@@ -7,14 +8,15 @@ type Context = { params: Promise<{ agentId: string; path: string[] }> };
 const DROP_REQUEST_HEADERS = ["host", "connection", "content-length", "cookie", "authorization", "accept-encoding"];
 
 async function proxy(request: Request, { params }: Context) {
-  if (!(await hasChatSession())) {
-    return Response.json({ error: "Sign in required." }, { status: 401 });
-  }
-
   const { agentId, path } = await params;
   const agent = getAgent(agentId);
   if (!agent) {
     return Response.json({ error: `Unknown agent "${agentId}"` }, { status: 404 });
+  }
+
+  // Allowed: a logged-in chat user, or another app with one of this agent's API keys.
+  if (!(await hasChatSession()) && !hasValidAgentKey(request, agent)) {
+    return Response.json({ error: "Sign in required." }, { status: 401 });
   }
 
   const search = new URL(request.url).search;

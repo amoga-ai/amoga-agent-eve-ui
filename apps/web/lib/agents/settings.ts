@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import defaultSettings from "@/config/agent-settings.json";
+import { createHash, timingSafeEqual } from "node:crypto";
 
 const authSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("none") }),
@@ -21,6 +22,9 @@ const agentSchema = z.object({
     .object({ title: z.string().min(1), prompts: z.array(z.string().min(1)).max(6) })
     .optional(),
   allowedUsers: z.array(z.string().min(1)).min(1),
+  apiKeys: z
+    .array(z.object({ label: z.string().min(1), keyEnv: z.string().min(1) }))
+    .default([]),
 });
 
 const userSchema = z.object({
@@ -109,4 +113,19 @@ export function canUseAgent(userId: string, agent: AgentConfig): boolean {
 export function agentUrl(agent: AgentConfig): string {
   const override = agent.urlEnv ? process.env[agent.urlEnv]?.trim() : undefined;
   return (override || agent.url).replace(/\/+$/, "");
+}
+
+export function hasValidAgentKey(request: Request, agent: AgentConfig): boolean {
+  const match = /^Bearer\s+(.+)$/i.exec(request.headers.get("authorization")?.trim() ?? "");
+  if (!match) return false;
+  const candidate = match[1]!.trim();
+  return agent.apiKeys.some(({ keyEnv }) => {
+    const expected = process.env[keyEnv]?.trim();
+    return Boolean(expected) && sameText(candidate, expected!);
+  });
+}
+
+function sameText(a: string, b: string) {
+  const hash = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(hash(a), hash(b));
 }
