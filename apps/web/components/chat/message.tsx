@@ -103,7 +103,6 @@ function AgentMessageParts({
     );
     pendingTools = [];
   };
-
   parts.forEach((part, index) => {
     if (part.type === "tool" && isFlightCard(part)) {
       flushTools();

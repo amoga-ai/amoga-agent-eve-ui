@@ -41,6 +41,10 @@ function time(iso?: string) {
   return `${new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
 }
 
+function seatLabel(seat?: string) {
+  return seat ? seat[0].toUpperCase() + seat.slice(1) : undefined;
+}
+
 function Card({ title, children }: { readonly title: string; readonly children: ReactNode }) {
   return (
     <div data-example className="my-3 max-w-md">
@@ -85,7 +89,7 @@ function BookingCard({ canRespond, onAnswers, part }: { readonly canRespond: boo
             ["Confirmation", out.confirmationNumber],
             ["Flight", out.flightNumber ?? input.flightNumber],
             ["Passenger", out.passengerName ?? input.passengerName],
-            ["Seat", out.seatNumber ?? input.seatPreference],
+            ["Seat", out.seatNumber ?? seatLabel(input.seatPreference)],
             ["Price", input.price !== undefined ? `$${input.price}` : undefined],
           ]}
         />
@@ -98,7 +102,7 @@ function BookingCard({ canRespond, onAnswers, part }: { readonly canRespond: boo
       rows={[
         ["Flight", input.flightNumber],
         ["Passenger", input.passengerName],
-        ["Seat", input.seatPreference ?? "Any"],
+        ["Seat", seatLabel(input.seatPreference) ?? "Any"],
         ["Price", input.price !== undefined ? `$${input.price}` : undefined],
       ]}
     />
@@ -214,7 +218,7 @@ export function FlightToolCard({
 }) {
   switch (part.name) {
     case "search_flights":
-      return <FlightResults canSend={canRespond} onSend={onSend} output={part.output} />;
+      return <FlightResults callId={part.callId} canSend={canRespond} onAnswers={onAnswers} onSend={onSend} output={part.output} />;
     case "book_flight":
       return <BookingCard canRespond={canRespond} onAnswers={onAnswers} part={part} />;
     case "check_flight_status":

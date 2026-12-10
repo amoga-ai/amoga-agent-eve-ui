@@ -14,12 +14,13 @@ export function PasswordSignInForm({
 }) {
   const [error, setError] = useState<string | null>(null);
   const [password, setPassword] = useState("");
+  const [username, setUsername] = useState("");
   const [pending, setPending] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!password || pending) {
+    if (!username || !password || pending) {
       return;
     }
 
@@ -28,7 +29,7 @@ export function PasswordSignInForm({
 
     try {
       const response = await fetch("/api/password-auth/login", {
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ username, password }),
         headers: { "content-type": "application/json" },
         method: "POST",
       });
@@ -52,6 +53,16 @@ export function PasswordSignInForm({
 
   return (
     <form className="space-y-3" onSubmit={handleSubmit}>
+      <Input
+        aria-label="Username"
+        autoComplete="username"
+        autoFocus
+        disabled={pending}
+        id="eve-chat-username"
+        onChange={(event) => setUsername(event.target.value)}
+        placeholder="Username"
+        value={username}
+      />
       <Input
         aria-label="Password"
         autoComplete="current-password"

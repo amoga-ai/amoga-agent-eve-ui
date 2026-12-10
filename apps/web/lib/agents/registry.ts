@@ -1,42 +1,41 @@
-import agents from "./agents.json";
+import {
+  agentUrl,
+  getAgentConfig,
+  getAgentSettings,
+  getDefaultAgent,
+  type AgentConfig,
+} from "./settings";
 
-export type AgentAuth =
-  | { type: "none" }
-  | { type: "basic"; userEnv: string; passwordEnv: string }
-  | { type: "bearer"; tokenEnv: string };
+export type { AgentConfig } from "./settings";
 
-export type AgentConfig = {
-  id: string;
-  name: string;
-  description?: string;
-  url: string;
-  urlEnv?: string;
-  auth: AgentAuth;
-};
+export type AgentSummary = Pick<AgentConfig, "id" | "name" | "description" | "welcome">;
 
-export type AgentSummary = Pick<AgentConfig, "id" | "name" | "description">;
-
-const registry = agents as AgentConfig[];
-
+// All agents from the settings JSON, default agent first.
 export function listAgents(): AgentSummary[] {
-  return registry.map(({ id, name, description }) => ({ id, name, description }));
+  const { agents, defaultAgent } = getAgentSettings();
+  return [...agents]
+    .sort((a, b) => Number(b.id === defaultAgent) - Number(a.id === defaultAgent))
+    .map(({ id, name, description, welcome }) => ({ id, name, description, welcome }));
 }
 
 export function getAgent(id: string): AgentConfig | null {
-  return registry.find((agent) => agent.id === id) ?? null;
+  return getAgentConfig(id) ?? null;
+}
+
+export function defaultAgentId(): string {
+  return getDefaultAgent().id;
 }
 
 export function agentBaseUrl(agent: AgentConfig): string {
-  const fromEnv = agent.urlEnv ? process.env[agent.urlEnv]?.trim() : undefined;
-  return (fromEnv || agent.url).replace(/\/$/, "");
+  return agentUrl(agent);
 }
 
+// Header the proxy sends to the agent: username from the JSON, password or token from env.
 export function agentAuthHeader(agent: AgentConfig): string | null {
   const { auth } = agent;
   if (auth.type === "basic") {
-    const user = process.env[auth.userEnv] ?? "";
     const password = process.env[auth.passwordEnv] ?? "";
-    return `Basic ${Buffer.from(`${user}:${password}`).toString("base64")}`;
+    return `Basic ${Buffer.from(`${auth.user}:${password}`).toString("base64")}`;
   }
   if (auth.type === "bearer") {
     return `Bearer ${process.env[auth.tokenEnv] ?? ""}`;

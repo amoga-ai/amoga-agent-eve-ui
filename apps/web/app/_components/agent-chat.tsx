@@ -19,7 +19,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useChatShell, type EnabledConnections } from "@/app/_components/chat-shell-context";
 import {
   ChatConversation,
@@ -42,6 +42,8 @@ import {
 } from "@/lib/chat/persistence-client";
 import type { ActiveChat, SetupStatus } from "@/lib/chat/types";
 import { AgentSelector } from "@/components/chat/agent-selector";
+import { AgentWelcome } from "@/components/chat/agent-welcome";
+import { FlightChatProvider, getFlightChatState } from "@/components/flight/flight-chat-context";
 
 export type DraftHandlers = {
   readonly clearDraft: () => void;
@@ -274,6 +276,10 @@ export function AgentChatSession({
     localPendingMessage,
   ]);
   const isEmpty = visibleMessages.length === 0 && !isTurnBlocked && !isWaitingForAuthorization;
+  const flightChatState = useMemo(
+    () => ({ ...getFlightChatState(visibleMessages), agentBusy: isBusy }),
+    [visibleMessages, isBusy],
+  );
   const isChatRoute = Boolean(shellActiveChatId || chatId);
   const showThinking =
     !isWaitingForAuthorization &&
@@ -413,6 +419,9 @@ export function AgentChatSession({
       try {
         await agent.send(message, {
           turnPolicy: activeTurn(agent.view) !== undefined ? "steer" : undefined,
+          clientContext: viewer
+            ? `The signed-in user is ${viewer.name} (username: ${viewer.id}).`
+            : undefined,
         });
       } catch (error) {
         if (isAbortError(error)) {
@@ -599,40 +608,51 @@ export function AgentChatSession({
       ) : null}
 
       {isEmpty && !activeChatId && !isChatRoute && emptyComposer ? (
-        <EmptyChatBody composer={emptyComposer} />
+        <EmptyChatBody
+          composer={emptyComposer}
+          header={
+            <AgentWelcome
+              agentId={agentId}
+              name={viewer?.name}
+              onPick={(text) => void sendMessage(text, { clearDraft: () => { }, restoreDraft: () => { } })}
+            />
+          }
+        />
       ) : (
         <>
           {isChatRoute ? <SessionHeader /> : null}
           {isEmpty ? (
             <BlankChatBody />
           ) : (
-            <ChatConversation>
-              <ChatConversationContent>
-                {visibleMessages.map((message) => (
-                  <AgentMessage
-                    canRespond={
-                      !isResuming && !isWaitingForAuthorization && Boolean(viewer) && isSetupReady
-                    }
-                    key={message.id}
-                    message={message}
-                    onAnswers={handleAnswers}
-                    onSend={(text) => void sendMessage(text, { clearDraft: () => {}, restoreDraft: () => {} })}
-                  />
-                ))}
-                {pendingAuthorizations.map((authorization) => (
-                  <ConnectionAuthorizationPrompt
-                    authorization={authorization}
-                    isSkipping={skippingAuthorizationKey === authorization.key}
-                    key={authorization.key}
-                    onSkip={handleSkipAuthorization}
-                  />
-                ))}
-                {thinkingPresence.shouldRender ? (
-                  <ThinkingMessage isVisible={thinkingPresence.isVisible} />
-                ) : null}
-              </ChatConversationContent>
-              <ChatScrollButton />
-            </ChatConversation>
+            <FlightChatProvider value={flightChatState}>
+              <ChatConversation>
+                <ChatConversationContent>
+                  {visibleMessages.map((message) => (
+                    <AgentMessage
+                      canRespond={
+                        !isResuming && !isWaitingForAuthorization && Boolean(viewer) && isSetupReady
+                      }
+                      key={message.id}
+                      message={message}
+                      onAnswers={handleAnswers}
+                      onSend={(text) => void sendMessage(text, { clearDraft: () => { }, restoreDraft: () => { } })}
+                    />
+                  ))}
+                  {pendingAuthorizations.map((authorization) => (
+                    <ConnectionAuthorizationPrompt
+                      authorization={authorization}
+                      isSkipping={skippingAuthorizationKey === authorization.key}
+                      key={authorization.key}
+                      onSkip={handleSkipAuthorization}
+                    />
+                  ))}
+                  {thinkingPresence.shouldRender ? (
+                    <ThinkingMessage isVisible={thinkingPresence.isVisible} />
+                  ) : null}
+                </ChatConversationContent>
+                <ChatScrollButton />
+              </ChatConversation>
+            </FlightChatProvider>
           )}
         </>
       )}
@@ -865,19 +885,27 @@ function BlankChatBody() {
   return <div className="min-h-0 flex-1" />;
 }
 
-export function EmptyChatBody({ composer }: { readonly composer?: ReactNode }) {
+export function EmptyChatBody({
+  composer,
+  header,
+}: {
+  readonly composer?: ReactNode;
+  readonly header?: ReactNode;
+}) {
   return (
     <div className="flex min-h-0 flex-1 flex-col pt-14 md:pt-8">
       <div className="flex min-h-0 flex-1 items-center justify-center">
         <div className="w-full max-w-2xl space-y-8 sm:space-y-10 md:space-y-12">
-          <h1 className="flex justify-center">
-            <img
-              alt="eve"
-              className="size-16 select-none invert sm:size-20 md:size-24 dark:invert-0"
-              draggable={false}
-              src="/eve.svg"
-            />
-          </h1>
+          {header ?? (
+            <h1 className="flex justify-center">
+              <img
+                alt="eve"
+                className="size-16 select-none invert sm:size-20 md:size-24 dark:invert-0"
+                draggable={false}
+                src="/eve.svg"
+              />
+            </h1>
+          )}
           {composer}
         </div>
       </div>

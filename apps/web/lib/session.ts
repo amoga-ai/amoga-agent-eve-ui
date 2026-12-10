@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
 import { auth } from "./auth";
 import type { SetupStatus, Viewer } from "./chat/types";
-import { getPasswordSessionFromHeaders } from "./password-auth";
+import { getPasswordSessionUserFromHeaders } from "./password-auth";
+import { getUserConfig } from "./agents/settings";
 import { getSetupStatus } from "./setup";
 
 const PASSWORD_VIEWER: Viewer = {
@@ -25,7 +26,11 @@ export async function getServerViewer(setupStatus?: SetupStatus): Promise<Viewer
   }
 
   if (status.authMode === "password") {
-    return getPasswordSessionFromHeaders(requestHeaders) ? PASSWORD_VIEWER : null;
+    const userId = getPasswordSessionUserFromHeaders(requestHeaders);
+    const user = userId ? getUserConfig(userId) : undefined;
+    return user
+      ? { email: `${user.id}@eve.local`, id: user.id, image: null, name: user.name }
+      : null;
   }
 
   if (status.authMode !== "vercel") {

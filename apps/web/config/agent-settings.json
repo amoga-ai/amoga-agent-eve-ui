@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "defaultAgent": "flight",
+  "users": [
+    { "id": "demo", "name": "Demo User", "passwordEnv": "USER_DEMO_PASSWORD" }
+  ],
+  "agents": [
+    {
+      "id": "flight",
+      "name": "Flight Booking",
+      "description": "Search, check and book flights.",
+      "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
+      "urlEnv": "AGENT_FLIGHT_URL",
+      "auth": {
+        "type": "basic",
+        "user": "admin",
+        "passwordEnv": "FLIGHT_AGENT_PASSWORD"
+      },
+      "channels": ["web", "slack"],
+      "welcome": {
+        "title": "Flight Booking assistant",
+        "prompts": [
+          "Find flights from SFO to LAX on 2026-12-20",
+          "What is the status of UA123?",
+          "Baggage allowance for United economy?"
+        ]
+      },
+      "allowedUsers": ["*"]
+    }
+  ]
+}
