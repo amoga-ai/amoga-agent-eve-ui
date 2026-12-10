@@ -30,5 +30,13 @@
     "url": "http://localhost:2003",
     "urlEnv": "AGENT_COMMERCE_URL",
     "auth": { "type": "basic", "userEnv": "COMMERCE_AGENT_USER", "passwordEnv": "COMMERCE_AGENT_PASSWORD" }
+  },
+  {
+    "id": "flight",
+    "name": "Flight Booking",
+    "description": "Search flights, check status, book with approval",
+    "url": "http://localhost:2004",
+    "urlEnv": "AGENT_FLIGHT_URL",
+    "auth": { "type": "basic", "userEnv": "FLIGHT_AGENT_USER", "passwordEnv": "FLIGHT_AGENT_PASSWORD" }
   }
 ]

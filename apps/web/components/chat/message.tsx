@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { FlightToolCard, isFlightCard } from "@/components/flight/flight-cards";
 
 const STREAM_TEXT_TICK_MS = 60;
 const STREAM_TEXT_CACHE_LIMIT = 40;
@@ -23,10 +24,12 @@ export function AgentMessage({
   canRespond,
   message,
   onAnswers,
+  onSend,
 }: {
   readonly canRespond: boolean;
   readonly message: EveMessage;
   readonly onAnswers: (responses: readonly AgentAnswer[]) => void | Promise<void>;
+  readonly onSend: (text: string) => void;
 }) {
   const isUser = message.role === "user";
 
@@ -52,6 +55,7 @@ export function AgentMessage({
           messageId={message.id}
           onAnswers={onAnswers}
           parts={message.parts}
+          onSend={onSend}
         />
       </div>
     </article>
@@ -64,15 +68,23 @@ function AgentMessageParts({
   messageId,
   onAnswers,
   parts,
+  onSend
 }: {
   readonly canRespond: boolean;
   readonly isUser: boolean;
   readonly messageId: string;
   readonly onAnswers: (responses: readonly AgentAnswer[]) => void | Promise<void>;
   readonly parts: readonly EveMessagePart[];
+  readonly onSend: (text: string) => void;
 }) {
   const elements: ReactNode[] = [];
   let pendingTools: EveToolPart[] = [];
+  let pendingCards: ReactNode[] = [];
+
+  const flushCards = () => {
+    elements.push(...pendingCards);
+    pendingCards = [];
+  };
 
   const flushTools = () => {
     if (pendingTools.length === 0) {
@@ -93,6 +105,20 @@ function AgentMessageParts({
   };
 
   parts.forEach((part, index) => {
+    if (part.type === "tool" && isFlightCard(part)) {
+      flushTools();
+      pendingCards.push(
+        <FlightToolCard
+          canRespond={canRespond}
+          key={`flight:${part.callId}`}
+          onAnswers={onAnswers}
+          onSend={onSend}
+          part={part}
+        />,
+      );
+      return;
+    }
+
     if (part.type === "tool") {
       pendingTools.push(part);
       return;
@@ -100,6 +126,7 @@ function AgentMessageParts({
 
     flushTools();
     const key = partKey(part, index);
+    if (part.type === "text") flushCards();
 
     elements.push(
       <AgentMessagePart isUser={isUser} key={key} part={part} streamKey={`${messageId}:${key}`} />,
@@ -107,7 +134,7 @@ function AgentMessageParts({
   });
 
   flushTools();
-
+  flushCards();
   return elements;
 }
 
@@ -303,9 +330,7 @@ function ReasoningPart({
   const [open, setOpen] = useState(isStreaming);
 
   useEffect(() => {
-    if (isStreaming) {
-      setOpen(true);
-    }
+    setOpen(isStreaming);
   }, [isStreaming]);
 
   return (

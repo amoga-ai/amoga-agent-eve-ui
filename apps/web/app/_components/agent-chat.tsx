@@ -413,10 +413,6 @@ export function AgentChatSession({
       try {
         await agent.send(message, {
           turnPolicy: activeTurn(agent.view) !== undefined ? "steer" : undefined,
-          clientContext: createConnectionClientContext(
-            enabledConnections,
-            setupStatus.connectionsAvailable,
-          ),
         });
       } catch (error) {
         if (isAbortError(error)) {
@@ -620,6 +616,7 @@ export function AgentChatSession({
                     key={message.id}
                     message={message}
                     onAnswers={handleAnswers}
+                    onSend={(text) => void sendMessage(text, { clearDraft: () => {}, restoreDraft: () => {} })}
                   />
                 ))}
                 {pendingAuthorizations.map((authorization) => (

@@ -33,6 +33,8 @@
     "@streamdown/math": "1.0.2",
     "@streamdown/mermaid": "1.0.2",
     "@tailwindcss/postcss": "4.3.3",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
     "@upstash/redis": "1.38.2",
     "@vercel/analytics": "2.0.1",
     "@vercel/connect": "^2.9.3",
