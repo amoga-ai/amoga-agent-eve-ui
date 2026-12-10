@@ -1,10 +1,19 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { setSelectedAgentId } from "@/lib/agents/selected-agent";
 
 export default function AgentLinkPage() {
+  return (
+    <Suspense fallback={null}>
+      <OpenAgent />
+    </Suspense>
+  );
+}
+
+// Selects the agent from the URL, then opens the home page (which asks for login first if needed).
+function OpenAgent() {
   const params = useParams<{ agentId: string }>();
   const router = useRouter();
 
