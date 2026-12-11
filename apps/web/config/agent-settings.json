@@ -32,6 +32,27 @@
       "apiKeys": [
         { "label": "Test client", "keyEnv": "FLIGHT_API_KEY_TEST" }
       ]
+    },
+    {
+      "id": "personal",
+      "name": "Personal Agent",
+      "description": "Your personal assistant.",
+      "url": "http://vo4r5dguerfbgsdirmqzav3u.72.60.234.126.sslip.io",
+      "urlEnv": "AGENT_PERSONAL_URL",
+      "uuid": "16bf7f23-2ffb-4c31-ab4f-4b9ede4f69ae",
+      "workflowDbEnv": "AGENTS_WORKFLOW_DB_URL",
+      "workflowPrefix": "personal_",
+      "auth": {
+        "type": "basic",
+        "user": "admin",
+        "passwordEnv": "PERSONAL_AGENT_PASSWORD"
+      },
+      "channels": ["web"],
+      "welcome": {
+        "title": "Personal assistant",
+        "prompts": ["What can you help me with?", "Remind me what we talked about last time"]
+      },
+      "allowedUsers": ["*"]
     }
   ]
 }
