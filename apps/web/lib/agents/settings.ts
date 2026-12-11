@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import defaultSettings from "@/config/agent-settings.json";
+import defaultSettings from "../../config/agent-settings.json";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 const authSchema = z.discriminatedUnion("type", [
@@ -25,12 +25,14 @@ const agentSchema = z.object({
   apiKeys: z
     .array(z.object({ label: z.string().min(1), keyEnv: z.string().min(1) }))
     .default([]),
+  workflowDbEnv: z.string().min(1).optional()
 });
 
 const userSchema = z.object({
   id: z.string().regex(/^[a-z0-9._-]+$/, "use lowercase letters, numbers, dots, dashes"),
   name: z.string().min(1),
   passwordEnv: z.string().min(1),
+  role: z.enum(["admin", "user"]).default("user"),
 });
 
 const settingsSchema = z

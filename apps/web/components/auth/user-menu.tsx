@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronsUpDownIcon, Loader2Icon, LogOutIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { VercelIcon } from "@/components/icons";
 import {
@@ -14,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
 import type { AuthMode, Viewer } from "@/lib/chat/types";
+import { ActivityIcon, ChevronsUpDownIcon, Loader2Icon, LogOutIcon } from "lucide-react";
 
 export function UserMenu({
   authMode,
@@ -24,6 +24,14 @@ export function UserMenu({
 }) {
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/me")
+      .then((response) => (response.ok ? response.json() : { isAdmin: false }))
+      .then((body: { isAdmin?: boolean }) => setIsAdmin(Boolean(body.isAdmin)))
+      .catch(() => {});
+  }, []);
 
   if (authMode === "local-dev") {
     return (
@@ -64,6 +72,12 @@ export function UserMenu({
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {isAdmin ? (
+          <DropdownMenuItem onSelect={() => router.push("/runs")}>
+            <ActivityIcon className="size-4" />
+            Agent runs
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuItem
           aria-busy={signingOut}
           disabled={signingOut}

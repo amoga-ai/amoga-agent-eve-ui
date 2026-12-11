@@ -1,5 +1,5 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { getUserConfig, type UserConfig } from "@/lib/agents/settings";
+import { getUserConfig, type UserConfig } from "./agents/settings";
 
 export const PASSWORD_SESSION_COOKIE_NAME = "eve_chat_session";
 export const PASSWORD_SESSION_MAX_AGE = 60 * 60 * 24 * 30;

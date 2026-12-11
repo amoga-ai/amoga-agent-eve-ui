@@ -2,7 +2,7 @@
   "version": 1,
   "defaultAgent": "flight",
   "users": [
-    { "id": "demo", "name": "Demo User", "passwordEnv": "USER_DEMO_PASSWORD" }
+    { "id": "demo", "name": "Demo User", "passwordEnv": "USER_DEMO_PASSWORD", "role": "admin" }
   ],
   "agents": [
     {
@@ -11,6 +11,7 @@
       "description": "Search, check and book flights.",
       "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
       "urlEnv": "AGENT_FLIGHT_URL",
+      "workflowDbEnv": "FLIGHT_WORKFLOW_DB_URL",
       "auth": {
         "type": "basic",
         "user": "admin",

@@ -1,13 +1,24 @@
 import { cookies } from "next/headers";
+import { getUserConfig } from "./settings";
 import {
   getChatPassword,
   PASSWORD_SESSION_COOKIE_NAME,
-  verifyPasswordSessionToken,
-} from "@/lib/password-auth";
+  readPasswordSessionUser,
+} from "../password-auth";
+
+// The logged-in user's id, or null. In local dev without a password, everyone is "local-dev".
+export async function getChatUserId(): Promise<string | null> {
+  if (!getChatPassword()) return process.env.NODE_ENV !== "production" ? "local-dev" : null;
+  const store = await cookies();
+  return readPasswordSessionUser(store.get(PASSWORD_SESSION_COOKIE_NAME)?.value);
+}
 
 export async function hasChatSession(): Promise<boolean> {
-  // No password set: allow only in local development, never in production.
-  if (!getChatPassword()) return process.env.NODE_ENV !== "production";
-  const store = await cookies();
-  return verifyPasswordSessionToken(store.get(PASSWORD_SESSION_COOKIE_NAME)?.value);
+  return (await getChatUserId()) !== null;
+}
+
+export async function isAdminSession(): Promise<boolean> {
+  const userId = await getChatUserId();
+  if (userId === "local-dev") return true;
+  return userId ? getUserConfig(userId)?.role === "admin" : false;
 }

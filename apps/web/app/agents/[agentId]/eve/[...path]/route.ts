@@ -42,6 +42,7 @@ async function proxy(request: Request, { params }: Context) {
     const responseHeaders = new Headers(upstream.headers);
     responseHeaders.delete("content-encoding");
     responseHeaders.delete("content-length");
+    responseHeaders.delete("www-authenticate");
 
     return new Response(upstream.body, {
       status: upstream.status,
