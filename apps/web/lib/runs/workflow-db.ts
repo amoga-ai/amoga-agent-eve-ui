@@ -30,6 +30,7 @@ export type RunSummary = {
   inputTokens: number;
   outputTokens: number;
   errorCode: string | null;
+  deploymentId: string;
 };
 
 export type RunStep = {
@@ -54,6 +55,7 @@ const RUN_SELECT = `
     r.created_at as "createdAt",
     r.updated_at as "updatedAt",
     r.completed_at as "completedAt",
+    r.deployment_id as "deploymentId",
     coalesce((r.attributes->>'$eve.input_tokens')::int, 0) as "inputTokens",
     coalesce((r.attributes->>'$eve.output_tokens')::int, 0) as "outputTokens",
     r.error_code as "errorCode",

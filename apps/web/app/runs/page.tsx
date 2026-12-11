@@ -28,6 +28,7 @@ type Run = {
   inputTokens: number;
   outputTokens: number;
   errorCode: string | null;
+  deploymentId: string;
 };
 
 type AgentRuns = { agentId: string; agentName: string; runs: Run[]; error?: string };
@@ -68,6 +69,10 @@ function duration(from: string, to: string) {
   if (seconds < 60) return `${seconds.toFixed(1)}s`;
   if (seconds < 3600) return `${Math.round(seconds / 60)}m`;
   return `${(seconds / 3600).toFixed(1)}h`;
+}
+
+function buildLabel(deploymentId: string) {
+  return deploymentId === "postgres" ? "unpinned" : deploymentId;
 }
 
 export default function RunsPage() {
@@ -136,22 +141,44 @@ export default function RunsPage() {
             const active = agent.runs.filter((run) => bucket(run) === "active").length;
             const failed = agent.runs.filter((run) => bucket(run) === "failed").length;
             const tokens = agent.runs.reduce((sum, run) => sum + run.inputTokens + run.outputTokens, 0);
+            const activeByBuild = Object.entries(
+              agent.runs
+                .filter((run) => bucket(run) === "active")
+                .reduce<Record<string, number>>((counts, run) => {
+                  const build = buildLabel(run.deploymentId);
+                  counts[build] = (counts[build] ?? 0) + 1;
+                  return counts;
+                }, {}),
+            );
             return (
               <div className="rounded-lg border border-border/60 p-4" key={agent.agentId}>
                 <div className="mb-2 font-medium">{agent.agentName}</div>
                 {agent.error ? (
                   <p className="text-sm text-red-600">{agent.error}</p>
                 ) : (
-                  <div className="grid grid-cols-2 gap-1 text-sm">
-                    <span style={{ color: "var(--muted)" }}>Active</span>
-                    <span className="text-amber-600">{active}</span>
-                    <span style={{ color: "var(--muted)" }}>Failed</span>
-                    <span className={failed > 0 ? "text-red-600" : ""}>{failed}</span>
-                    <span style={{ color: "var(--muted)" }}>Sessions</span>
-                    <span>{agent.runs.length}</span>
-                    <span style={{ color: "var(--muted)" }}>Tokens</span>
-                    <span>{tokens.toLocaleString()}</span>
-                  </div>
+                  <>
+                    <div className="grid grid-cols-2 gap-1 text-sm">
+                      <span style={{ color: "var(--muted)" }}>Active</span>
+                      <span className="text-amber-600">{active}</span>
+                      <span style={{ color: "var(--muted)" }}>Failed</span>
+                      <span className={failed > 0 ? "text-red-600" : ""}>{failed}</span>
+                      <span style={{ color: "var(--muted)" }}>Sessions</span>
+                      <span>{agent.runs.length}</span>
+                      <span style={{ color: "var(--muted)" }}>Tokens</span>
+                      <span>{tokens.toLocaleString()}</span>
+                    </div>
+                    {activeByBuild.length > 0 ? (
+                      <div className="mt-3 border-t border-border/40 pt-2 text-xs">
+                        <div className="mb-1" style={{ color: "var(--muted)" }}>Active by build</div>
+                        {activeByBuild.map(([build, count]) => (
+                          <div className="flex justify-between gap-2" key={build}>
+                            <span className="truncate font-mono">{build}</span>
+                            <span className="text-amber-600">{count}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </>
                 )}
               </div>
             );
@@ -190,6 +217,7 @@ export default function RunsPage() {
               <thead style={{ color: "var(--muted)" }}>
                 <tr className="border-b border-border/60">
                   <th className="py-2 pr-4 font-normal">Agent</th>
+                  <th className="py-2 pr-4 font-normal">Build</th>
                   <th className="py-2 pr-4 font-normal">Session</th>
                   <th className="py-2 pr-4 font-normal">Channel</th>
                   <th className="py-2 pr-4 font-normal">Status</th>
@@ -204,6 +232,7 @@ export default function RunsPage() {
                 {visible.map((run) => (
                   <tr className="border-b border-border/30" key={`${run.agentId}:${run.id}`}>
                     <td className="py-2 pr-4 whitespace-nowrap">{run.agentName}</td>
+                    <td className="py-2 pr-4 font-mono text-xs whitespace-nowrap">{buildLabel(run.deploymentId)}</td>
                     <td className="max-w-xs truncate py-2 pr-4">
                       <Link
                         className="underline-offset-2 hover:underline"
