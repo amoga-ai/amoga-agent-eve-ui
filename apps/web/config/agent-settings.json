@@ -11,7 +11,9 @@
       "description": "Search, check and book flights.",
       "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
       "urlEnv": "AGENT_FLIGHT_URL",
-      "workflowDbEnv": "FLIGHT_WORKFLOW_DB_URL",
+      "uuid": "090772a5-5ad8-4d7b-b259-ac5a6539bd75",
+      "workflowDbEnv": "AGENTS_WORKFLOW_DB_URL",
+      "workflowPrefix": "flight_",
       "auth": {
         "type": "basic",
         "user": "admin",

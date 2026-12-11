@@ -25,7 +25,9 @@ const agentSchema = z.object({
   apiKeys: z
     .array(z.object({ label: z.string().min(1), keyEnv: z.string().min(1) }))
     .default([]),
-  workflowDbEnv: z.string().min(1).optional()
+  workflowDbEnv: z.string().min(1).optional(),
+  uuid: z.string().uuid().optional(),
+  workflowPrefix: z.string().min(1).optional(),
 });
 
 const userSchema = z.object({

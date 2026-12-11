@@ -67,8 +67,9 @@ export async function listRuns(agent: AgentConfig, limit = 50): Promise<RunSumma
   const pool = workflowPool(agent);
   if (!pool) return [];
   const { rows } = await pool.query(
-    `${RUN_SELECT} where r.name like '%workflowEntry' order by r.created_at desc limit $1`,
-    [limit],
+    `${RUN_SELECT} where r.name like '%workflowEntry' and ($2::text is null or r.app_prefix = $2)
+     order by r.created_at desc limit $1`,
+    [limit, agent.workflowPrefix ?? null],
   );
   return rows as RunSummary[];
 }
@@ -78,7 +79,10 @@ export async function getRunDetails(agent: AgentConfig, runId: string) {
   const pool = workflowPool(agent);
   if (!pool) return null;
 
-  const runResult = await pool.query(`${RUN_SELECT} where r.id = $1`, [runId]);
+  const runResult = await pool.query(
+    `${RUN_SELECT} where r.id = $1 and ($2::text is null or r.app_prefix = $2)`,
+    [runId, agent.workflowPrefix ?? null],
+  );
   const run = runResult.rows[0] as RunSummary | undefined;
   if (!run) return null;
 
