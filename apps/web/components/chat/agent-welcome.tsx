@@ -47,7 +47,7 @@ export function AgentWelcome({
     <div data-example className="flex flex-col items-center gap-3 text-center">
       <h1 className="text-2xl font-semibold">{name ? `Welcome, ${name}` : "Welcome"}</h1>
       {agent ? (
-        <p style={{ color: "var(--muted)" }}>
+        <p style={{ color: "var(--muted-foreground)" }}>
           {agent.welcome?.title ?? agent.name}
           {agent.description ? ` · ${agent.description}` : ""}
         </p>

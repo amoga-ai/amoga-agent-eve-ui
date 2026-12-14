@@ -66,7 +66,7 @@ function Rows({ rows }: { readonly rows: readonly [string, ReactNode | undefined
         .filter(([, value]) => value !== undefined && value !== null && value !== "")
         .map(([label, value]) => (
           <div key={label}>
-            <dt style={{ color: "var(--muted)" }}>{label}</dt>
+            <dt style={{ color: "var(--muted-foreground)" }}>{label}</dt>
             <dd>{value}</dd>
           </div>
         ))}

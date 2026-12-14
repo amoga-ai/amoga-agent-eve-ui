@@ -126,7 +126,7 @@ export default function RunsPage() {
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-semibold">Agent runs</h1>
-            <p className="text-sm" style={{ color: "var(--muted)" }}>
+            <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
               {updatedAt ? `Updated ${updatedAt.toLocaleTimeString()} · refreshes every 15s` : "Loading…"}
             </p>
           </div>
@@ -158,18 +158,18 @@ export default function RunsPage() {
                 ) : (
                   <>
                     <div className="grid grid-cols-2 gap-1 text-sm">
-                      <span style={{ color: "var(--muted)" }}>Active</span>
+                      <span style={{ color: "var(--muted-foreground)" }}>Active</span>
                       <span className="text-amber-600">{active}</span>
-                      <span style={{ color: "var(--muted)" }}>Failed</span>
+                      <span style={{ color: "var(--muted-foreground)" }}>Failed</span>
                       <span className={failed > 0 ? "text-red-600" : ""}>{failed}</span>
-                      <span style={{ color: "var(--muted)" }}>Sessions</span>
+                      <span style={{ color: "var(--muted-foreground)" }}>Sessions</span>
                       <span>{agent.runs.length}</span>
-                      <span style={{ color: "var(--muted)" }}>Tokens</span>
+                      <span style={{ color: "var(--muted-foreground)" }}>Tokens</span>
                       <span>{tokens.toLocaleString()}</span>
                     </div>
                     {activeByBuild.length > 0 ? (
                       <div className="mt-3 border-t border-border/40 pt-2 text-xs">
-                        <div className="mb-1" style={{ color: "var(--muted)" }}>Active by build</div>
+                        <div className="mb-1" style={{ color: "var(--muted-foreground)" }}>Active by build</div>
                         {activeByBuild.map(([build, count]) => (
                           <div className="flex justify-between gap-2" key={build}>
                             <span className="truncate font-mono">{build}</span>
@@ -210,11 +210,11 @@ export default function RunsPage() {
 
         {/* One table for all agents */}
         {visible.length === 0 ? (
-          <p style={{ color: "var(--muted)" }}>{data ? "No runs match these filters." : ""}</p>
+          <p style={{ color: "var(--muted-foreground)" }}>{data ? "No runs match these filters." : ""}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead style={{ color: "var(--muted)" }}>
+              <thead style={{ color: "var(--muted-foreground)" }}>
                 <tr className="border-b border-border/60">
                   <th className="py-2 pr-4 font-normal">Agent</th>
                   <th className="py-2 pr-4 font-normal">Build</th>

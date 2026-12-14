@@ -9,7 +9,7 @@ export function AdminHeader({ title }: { readonly title: string }) {
         <Link className="underline-offset-2 hover:underline" href="/">
           ← Back to chat
         </Link>
-        <nav className="flex items-center gap-4" style={{ color: "var(--muted)" }}>
+        <nav className="flex items-center gap-4" style={{ color: "var(--muted-foreground)" }}>
           <Link className="underline-offset-2 hover:underline" href="/runs">
             Agent runs
           </Link>

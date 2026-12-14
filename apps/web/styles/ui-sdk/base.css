@@ -1073,8 +1073,8 @@
     }
 
     &[data-variant="solid"] {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--primary);
+      color: var(--primary-foreground);
     }
 
     &[data-variant="secondary"] {
@@ -1111,7 +1111,7 @@
       background: var(--tint);
 
       &[data-variant="solid"] {
-        background: color-mix(in oklab, var(--ink) 86%, var(--paper));
+        background: color-mix(in oklab, var(--primary) 85%, var(--foreground));
       }
 
       &[data-variant="secondary"] {

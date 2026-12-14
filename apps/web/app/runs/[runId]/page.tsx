@@ -107,7 +107,7 @@ function RunDetails() {
         </Link> */}
 
         <h1 className="mt-3 mb-1 text-xl font-semibold">{run.title ?? run.id}</h1>
-        <p className="mb-6 text-sm" style={{ color: "var(--muted)" }}>
+        <p className="mb-6 text-sm" style={{ color: "var(--muted-foreground)" }}>
           {run.status === "running" ? "Active" : run.status} · {run.model ?? "-"} ·{" "}
           {run.trigger === "http" ? "Web / API" : (run.trigger ?? "-")} · {run.turns} turns ·{" "}
           {run.inputTokens.toLocaleString()} in / {run.outputTokens.toLocaleString()} out tokens · started{" "}
@@ -116,7 +116,7 @@ function RunDetails() {
 
         <h2 className="mb-2 font-medium">Steps</h2>
         <table className="mb-8 w-full text-left text-sm">
-          <thead style={{ color: "var(--muted)" }}>
+          <thead style={{ color: "var(--muted-foreground)" }}>
             <tr className="border-b border-border/60">
               <th className="py-2 pr-4 font-normal">#</th>
               <th className="py-2 pr-4 font-normal">Step</th>
@@ -146,7 +146,7 @@ function RunDetails() {
         <ol className="space-y-1 text-sm">
           {events.map((event, index) => (
             <li className="flex gap-4" key={`${event.createdAt}-${index}`}>
-              <span className="w-24 shrink-0" style={{ color: "var(--muted)" }}>
+              <span className="w-24 shrink-0" style={{ color: "var(--muted-foreground)" }}>
                 {time(event.createdAt)}
               </span>
               <span>{EVENT_LABELS[event.type] ?? event.type}</span>

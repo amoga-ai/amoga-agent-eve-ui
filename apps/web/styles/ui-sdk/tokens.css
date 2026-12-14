@@ -1,47 +1,35 @@
+/* styles/ui-sdk/tokens.css: UI SDK component tokens, mapped to our app theme (Bold Tech from tweakcn) so UI SDK components follow the same colors, radius and fonts. */
 @scope ([data-example]) {
-  /* The site sets its own --muted and --accent on every [data-color-scheme] element. */
+  /* Inside UI SDK components, --muted and --accent mean "secondary text" and "focus/selection color". */
   :scope,
   [data-color-scheme] {
-    --ink: light-dark(#171717, #dedcd7);
-    --paper: light-dark(#fff, #141413);
-    --surface-1: light-dark(#fff, #1a1a19);
-    --surface-2: light-dark(#fff, #212120);
-    --surface-3: light-dark(#fff, #282827);
-    --line: light-dark(#a2a2a0, #6f6e6b);
-    --line-faint: light-dark(#e2e2e0, #3a3937);
-    --line-disabled: light-dark(#a8a8a6, #5f5e5b);
-    --tint: light-dark(#f4f4f3, #262625);
-    --muted: light-dark(#6f6f6c, #9a9893);
-    --danger: light-dark(#d60020, #ec7a72);
-    --accent: var(--ink);
+    --ink: var(--foreground);
+    --paper: var(--background);
+    --surface-1: var(--card);
+    --surface-2: var(--card);
+    --surface-3: var(--popover);
+    --line: color-mix(in oklab, var(--primary) 35%, var(--border));
+    --line-faint: var(--border);
+    --line-disabled: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+    --tint: var(--secondary);
+    --muted: var(--muted-foreground);
+    --danger: var(--destructive);
+    --accent: var(--primary);
     --halo: color-mix(in oklab, var(--accent) 22%, transparent);
     --danger-tint: color-mix(in oklab, var(--danger) 9%, var(--surface-2));
-    --backdrop: light-dark(rgb(250 250 250 / 0.72), rgb(10 10 10 / 0.72));
+    --backdrop: color-mix(in oklab, var(--background) 72%, transparent);
 
-    --shadow-drop: 0 2px 3px -1px
-      light-dark(color-mix(in oklab, #171717 16%, transparent), #0009);
-    --shadow-drop-pressed: 0 1px 1px -1px
-      light-dark(color-mix(in oklab, #171717 16%, transparent), #0009);
-    --shadow-1:
-      0 0 0 1px var(--line),
-      0 1px 2px light-dark(color-mix(in oklab, #171717 5%, transparent), #0006);
-    --shadow-float:
-      0 2px 4px -1px
-        light-dark(color-mix(in oklab, #171717 6%, transparent), #0008),
-      0 9px 22px -6px
-        light-dark(color-mix(in oklab, #171717 16%, transparent), #000c);
+    --shadow-drop: var(--shadow-xs);
+    --shadow-drop-pressed: var(--shadow-2xs);
+    --shadow-1: 0 0 0 1px var(--line), var(--shadow-xs);
+    --shadow-float: var(--shadow-md);
     --shadow-2: 0 0 0 1px var(--line), var(--shadow-float);
-    --shadow-3:
-      0 0 0 1px var(--line),
-      0 4px 8px -2px
-        light-dark(color-mix(in oklab, #171717 6%, transparent), #0008),
-      0 22px 46px -12px
-        light-dark(color-mix(in oklab, #171717 26%, transparent), #000e);
+    --shadow-3: 0 0 0 1px var(--line), var(--shadow-xl);
 
-    --radius-row: 7px;
-    --radius-control: 8px;
-    --radius-surface: 10px;
-    --radius-popup: 12px;
+    --radius-row: calc(var(--radius) - 3px);
+    --radius-control: calc(var(--radius) - 2px);
+    --radius-surface: var(--radius);
+    --radius-popup: calc(var(--radius) + 2px);
 
     --space-1: 4px;
     --space-2: 8px;
@@ -60,7 +48,7 @@
     --text-sm: 13px;
     --text-md: 14px;
     --text-lg: 16px;
-    --mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+    --mono: var(--font-mono);
     --leading: 20px;
 
     --duration: 0.15s;

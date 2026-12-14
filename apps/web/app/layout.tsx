@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Playfair_Display, Fira_Code } from "next/font/google";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -30,14 +30,20 @@ function resolveMetadataBase() {
   return new URL(configuredUrl.startsWith("http") ? configuredUrl : `https://${configuredUrl}`);
 }
 
-const geistSans = Geist({
+const roboto = Roboto({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
 });
 
-const geistMono = Geist_Mono({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-playfair",
+});
+
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  variable: "--font-fira-code",
 });
 
 export const metadata: Metadata = {
@@ -86,7 +92,7 @@ const themeScript = `
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
     <html
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${roboto.variable} ${playfair.variable} ${firaCode.variable}`}
       lang="en"
       suppressHydrationWarning
     >
@@ -94,7 +100,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} id="theme-init" />
         <AuthDisplayPreHydrationHead />
       </head>
-      <body className={`${geistSans.className} antialiased`}>
+      <body className={`${roboto.className} antialiased`}>
         <ThemeProvider>
           <TooltipProvider>{children}</TooltipProvider>
         </ThemeProvider>
