@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { AuthMode } from "@/lib/chat/types";
+import type { AuthMode } from "@core/storage/types";
 
 export function SignInModal({
   authMode,

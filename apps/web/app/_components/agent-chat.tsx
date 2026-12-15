@@ -40,7 +40,7 @@ import {
   saveClientChatSession,
   saveClientChatSnapshot,
 } from "@/lib/chat/persistence-client";
-import type { ActiveChat, SetupStatus } from "@/lib/chat/types";
+import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import { AgentSelector } from "@/components/chat/agent-selector";
 import { AgentWelcome } from "@/components/chat/agent-welcome";
 import { FlightChatProvider, getFlightChatState } from "@/components/flight/flight-chat-context";

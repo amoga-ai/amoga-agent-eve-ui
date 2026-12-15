@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { auth } from "./auth";
-import type { SetupStatus, Viewer } from "./chat/types";
+import type { SetupStatus, Viewer } from "@core/storage/types";
 import { getPasswordSessionUserFromHeaders } from "./password-auth";
 import { getUserConfig } from "./agents/settings";
 import { getSetupStatus } from "./setup";

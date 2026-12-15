@@ -1,5 +1,5 @@
-import type { SetupStatus } from "./chat/types";
-import { isDatabaseConfigured, isDatabaseSchemaReady } from "./db/client";
+import type { SetupStatus } from "@core/storage/types";
+import { isDatabaseConfigured, isDatabaseSchemaReady } from "@core/storage/db/client";
 
 const PASSWORD_ENV_KEY = "EVE_CHAT_PASSWORD";
 const AUTH_ENV_KEYS = [

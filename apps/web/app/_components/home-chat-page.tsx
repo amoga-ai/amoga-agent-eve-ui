@@ -12,7 +12,7 @@ import { ChatComposer } from "@/components/chat/composer";
 import { TemplateFooterLinks } from "@/components/chat/template-footer-links";
 import { getChatMessageLengthError } from "@/lib/chat/limits";
 import { createProvisionalChatId, writePendingChatMessage } from "@/lib/chat/provisional-chat";
-import type { SetupStatus } from "@/lib/chat/types";
+import type { SetupStatus } from "@core/storage/types";
 import { AgentWelcome } from "@/components/chat/agent-welcome";
 import { useSelectedAgentId } from "@/lib/agents/selected-agent";
 

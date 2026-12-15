@@ -10,7 +10,7 @@ import {
   markChatPendingMessage,
   saveChatSnapshot,
   saveChatSessionState,
-} from "@/lib/db/queries";
+} from "@core/storage/db/queries";
 import { assertChatMessageLength } from "@/lib/chat/limits";
 import { RateLimitError, enforceRateLimit } from "@/lib/rate-limit";
 import { getServerViewer } from "@/lib/session";

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getChatForUser } from "@/lib/db/queries";
+import { getChatForUser } from "@core/storage/db/queries";
 import { getServerViewer } from "@/lib/session";
 import { getSetupStatus } from "@/lib/setup";
 

@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
-import type { AuthMode, Viewer } from "@/lib/chat/types";
+import type { AuthMode, Viewer } from "@core/storage/types";
 import { ActivityIcon, ChevronsUpDownIcon, Loader2Icon, LogOutIcon } from "lucide-react";
 
 export function UserMenu({

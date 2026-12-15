@@ -33,7 +33,7 @@ import {
   SIDEBAR_COOKIE_NAME,
 } from "@/lib/chat/sidebar-state";
 import { deleteClientChat, listClientChats } from "@/lib/chat/persistence-client";
-import type { ChatListItem, SetupStatus, Viewer } from "@/lib/chat/types";
+import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
 import { cn } from "@/lib/utils";
 
 export function AgentChatShell({

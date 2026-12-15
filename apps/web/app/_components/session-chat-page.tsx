@@ -22,7 +22,7 @@ import {
   writePendingChatMessage,
 } from "@/lib/chat/provisional-chat";
 import { createClientChat, getClientChat } from "@/lib/chat/persistence-client";
-import type { ActiveChat, SetupStatus } from "@/lib/chat/types";
+import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import {
   getChatAgentId,
   setChatAgentId,

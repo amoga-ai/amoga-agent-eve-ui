@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { ChatListItem, SetupStatus, Viewer } from "@/lib/chat/types";
+import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
 
 export type EnabledConnections = {
   readonly linear: boolean;

@@ -13,7 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { ChatListItem, SetupStatus, Viewer } from "@/lib/chat/types";
+import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
 import { cn } from "@/lib/utils";
 
 const activeRowClass = "bg-muted/50 text-foreground hover:bg-muted/60";

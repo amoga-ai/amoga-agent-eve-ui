@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { CHAT_ROUTE_SYNC_EVENT } from "@core/events/chat-ui-events";
-import type { ActiveChat } from "@/lib/chat/types";
+import type { ActiveChat } from "@core/storage/types";
 
 export function AgentChatRouteSync({
   activeChat,

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AgentChatRouteSync } from "@/app/_components/agent-chat-route-sync";
 import { SessionChatPage } from "@/app/_components/session-chat-page";
 import { isProvisionalChatId } from "@/lib/chat/provisional-chat";
-import { getChatForUser } from "@/lib/db/queries";
+import { getChatForUser } from "@core/storage/db/queries";
 import { getServerViewer } from "@/lib/session";
 import { getSetupStatus } from "@/lib/setup";
 

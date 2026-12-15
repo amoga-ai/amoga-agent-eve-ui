@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { CHAT_BOOTSTRAP_SYNC_EVENT } from "@core/events/chat-ui-events";
-import type { ChatListItem, SetupStatus, Viewer } from "@/lib/chat/types";
+import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
 
 export function AgentChatBootstrapSync({
   chats,

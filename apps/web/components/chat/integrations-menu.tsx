@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { EnabledConnections } from "@/app/_components/chat-shell-context";
-import type { SetupStatus } from "@/lib/chat/types";
+import type { SetupStatus } from "@core/storage/types";
 import { cn } from "@/lib/utils";
 
 type ConnectionItem = {
