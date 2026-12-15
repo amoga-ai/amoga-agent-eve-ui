@@ -8,7 +8,7 @@ import { Button } from "../theme/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../theme/ui/collapsible";
 import { Input } from "../theme/ui/input";
 import { cn } from "../theme/utils";
-import { FlightToolCard, isFlightCard } from "../../plugins/agents/eve-agents/flight-booking/ui/flight-cards";
+import { useAgentUis } from "./agent-ui-registry";
 import { AiUiCard } from "../catalog/ai-ui-card";
 import { useContext } from "react";
 import { AgentUiModeContext } from "../../plugins/agents/registry/use-agent-ui-mode";
@@ -108,6 +108,7 @@ function AgentMessageParts({
   };
   const uiMode = useContext(AgentUiModeContext);
   const hasAiUi = uiMode === "ai" || parts.some((p) => p.type === "tool" && p.name === "render_ui");
+  const agentUis = useAgentUis();
   parts.forEach((part, index) => {
     if (part.type === "tool" && part.name === "render_ui") {
       flushTools();
@@ -120,21 +121,19 @@ function AgentMessageParts({
       return;
     }
 
+    const toolUi = part.type === "tool" ? agentUis.find((ui) => ui.matchesTool(part)) : undefined;
+
     // AI UI mode: the AI card replaces the fixed flight cards; a booking waiting for approval still shows Approve / Deny.
-    if (
-      hasAiUi &&
-      part.type === "tool" &&
-      isFlightCard(part) &&
-      !(part.name === "book_flight" && part.interaction?.status === "open")
-    ) {
+    if (hasAiUi && part.type === "tool" && toolUi && !toolUi.showInAiMode?.(part)) {
       return;
     }
-    if (part.type === "tool" && isFlightCard(part)) {
+    if (part.type === "tool" && toolUi) {
       flushTools();
+      const ToolCard = toolUi.ToolCard;
       pendingCards.push(
-        <FlightToolCard
+        <ToolCard
           canRespond={canRespond}
-          key={`flight:${part.callId}`}
+          key={`${toolUi.id}:${part.callId}`}
           onAnswers={onAnswers}
           onSend={onSend}
           part={part}

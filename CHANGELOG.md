@@ -5,6 +5,8 @@
 - apps/web is now the Next.js shell (pages, routes, layout, server actions).
 - Renamed to amogaaichatcore (repo, package); chat history key migrated.
 - Removed unused eve-auth.ts and the template footer.
+- core is independent of apps/web: server actions, persistence client and rate limit moved to core/storage.
+- Agent UI registry: agent plugins register their own cards and wrappers (flight agent first); core has no agent-specific code.
 
 ## 0.1.0 - 2026-12-15
 - AI UI mode switch: ui.mode (fixed / ai) per agent in agent-settings.json; AI cards with json-render.

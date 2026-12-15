@@ -43,7 +43,7 @@ import {
 import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import { AgentSelector } from "@core/chat-ui/components/agent-selector";
 import { AgentWelcome } from "@core/chat-ui/components/agent-welcome";
-import { FlightChatProvider, getFlightChatState } from "@plugins/agents/eve-agents/flight-booking/ui/flight-chat-context";
+import { AgentUiWrappers } from "@core/renderer/agent-ui-registry";
 import { AgentUiModeContext, getAgentUiMode, useAgentUiMode } from "@plugins/agents/registry/use-agent-ui-mode";
 
 export type DraftHandlers = {
@@ -278,10 +278,7 @@ export function AgentChatSession({
     localPendingMessage,
   ]);
   const isEmpty = visibleMessages.length === 0 && !isTurnBlocked && !isWaitingForAuthorization;
-  const flightChatState = useMemo(
-    () => ({ ...getFlightChatState(visibleMessages), agentBusy: isBusy }),
-    [visibleMessages, isBusy],
-  );
+  
   const isChatRoute = Boolean(shellActiveChatId || chatId);
   const showThinking =
     !isWaitingForAuthorization &&
@@ -632,7 +629,7 @@ export function AgentChatSession({
           {isEmpty ? (
             <BlankChatBody />
           ) : (
-            <FlightChatProvider value={flightChatState}>
+            <AgentUiWrappers busy={isBusy} messages={visibleMessages}>
               <AgentUiModeContext.Provider value={uiMode}>
                 <ChatConversation>
                   <ChatConversationContent>
@@ -662,7 +659,7 @@ export function AgentChatSession({
                   <ChatScrollButton />
                 </ChatConversation>
               </AgentUiModeContext.Provider>
-            </FlightChatProvider>
+            </AgentUiWrappers>
           )}
         </>
       )}
