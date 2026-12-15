@@ -1,4 +1,4 @@
-import type { ActiveChat, ChatListItem, SetupStatus, Viewer } from "@/lib/chat/types";
+import type { ActiveChat, ChatListItem, SetupStatus, Viewer } from "../../apps/web/lib/chat/types";
 
 export const CHAT_BOOTSTRAP_SYNC_EVENT = "eve-chat:bootstrap-sync";
 export const CHAT_ROUTE_SYNC_EVENT = "eve-chat:route-sync";

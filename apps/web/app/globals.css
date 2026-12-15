@@ -1,6 +1,8 @@
-/* apps/web/app/globals.css: Eve web chat styles with the Bold Tech theme from tweakcn (shared design tokens for all our UIs). */
+/* apps/web/app/globals.css: amogaaichat styles with the Bold Tech theme from tweakcn (shared design tokens for all our UIs). */
 @import "tailwindcss";
 @source "../node_modules/streamdown/dist/*.js";
+@source "../../../core";
+@source "../../../plugins";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

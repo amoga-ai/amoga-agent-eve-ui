@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 
 const SETUP_DOCS_URL =
-  "https://github.com/vercel/eve/blob/main/apps/templates/eve-chat-template/docs/setup-and-deploy.md";
+  "https://github.com/amoga-ai/amoga-agent-eve-ui/blob/main/docs/deploy.md";
 const SIGN_IN_WITH_VERCEL_URL =
   "https://vercel.com/docs/sign-in-with-vercel/getting-started#prerequisites";
 const SIGN_IN_WITH_VERCEL_SCOPES_URL =

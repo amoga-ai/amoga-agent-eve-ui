@@ -15,7 +15,7 @@ import {
 import {
   CHAT_BOOTSTRAP_SYNC_EVENT,
   type ChatBootstrapSyncDetail,
-} from "@/app/_components/agent-chat-events";
+} from "@core/events/chat-ui-events";
 import {
   ChatShellProvider,
   useChatShell,

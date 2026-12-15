@@ -12,7 +12,7 @@ import {
 import {
   CHAT_ROUTE_SYNC_EVENT,
   type ChatRouteSyncDetail,
-} from "@/app/_components/agent-chat-events";
+} from "@core/events/chat-ui-events";
 import { useChatShell } from "@/app/_components/chat-shell-context";
 import { ChatComposer } from "@/components/chat/composer";
 import {

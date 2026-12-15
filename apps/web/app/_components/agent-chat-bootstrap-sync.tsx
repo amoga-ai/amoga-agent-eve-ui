@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { CHAT_BOOTSTRAP_SYNC_EVENT } from "@/app/_components/agent-chat-events";
+import { CHAT_BOOTSTRAP_SYNC_EVENT } from "@core/events/chat-ui-events";
 import type { ChatListItem, SetupStatus, Viewer } from "@/lib/chat/types";
 
 export function AgentChatBootstrapSync({

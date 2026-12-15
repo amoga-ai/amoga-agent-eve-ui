@@ -1,5 +1,8 @@
 # events
 
-Standard event format (text, tool step, approval, card, error).
+Standard event format.
 
-Today: apps/web/lib/chat/events.ts, apps/web/app/_components/agent-chat-events.ts
+| File | Purpose |
+|---|---|
+| session-events.ts | Eve session stream helpers (turn settled checks) |
+| chat-ui-events.ts | Browser events between chat components (bootstrap, route sync) |

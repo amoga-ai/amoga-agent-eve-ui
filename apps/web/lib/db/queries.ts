@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, lt, or, sql } from "drizzle-orm";
 import type { ClientSessionState, SessionStreamEvent } from "eve/client";
-import { isChatTurnSettledEvent } from "../chat/events";
+import { isChatTurnSettledEvent } from "@core/events/session-events";
 import type { ActiveChat, ChatListItem, ChatListPage } from "../chat/types";
 import { createFallbackTitle, DEFAULT_CHAT_TITLE } from "../chat/title";
 import { chat, chatEvent } from "./schema";

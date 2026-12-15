@@ -1,6 +1,6 @@
 # How the Chatbot Works
 
-This document explains the eve chat template end to end. It is written for
+This document explains amogaaichat (started from the eve chat template) end to end. It is written for
 future maintainers who need to understand why the app is shaped this way, where
 state lives, how messages stream, and how to safely change the chat experience.
 

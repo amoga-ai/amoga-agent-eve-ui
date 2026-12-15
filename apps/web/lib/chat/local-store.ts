@@ -4,7 +4,22 @@ import type { ClientSessionState, SessionStreamEvent } from "eve/client";
 import { createFallbackTitle, DEFAULT_CHAT_TITLE } from "./title";
 import type { ActiveChat, ChatListItem } from "./types";
 
-const STORAGE_KEY = "eve-chat-template:chats";
+const STORAGE_KEY = "amogaaichat:chats";
+// Chats saved under the template's old key are copied over once, so history is kept after the rename.
+const LEGACY_STORAGE_KEY = "eve-chat-template:chats";
+
+function migrateLegacyKey() {
+  if (typeof window === "undefined") return;
+  try {
+    if (window.localStorage.getItem(STORAGE_KEY) !== null) return;
+    const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy === null) return;
+    window.localStorage.setItem(STORAGE_KEY, legacy);
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {
+    // Storage blocked or full: keep going with whatever the new key has.
+  }
+}
 // 2: chats saved before eve v27 hold v26 events and cursors; drop them rather than mix streams.
 const STORAGE_VERSION = 2;
 const MAX_STORED_CHATS = 50;
@@ -145,6 +160,7 @@ function updateState(update: (chats: readonly StoredChat[]) => readonly StoredCh
 }
 
 function readState(): StoredChatState {
+  migrateLegacyKey();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
 

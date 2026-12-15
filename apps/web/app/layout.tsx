@@ -8,12 +8,12 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const title = "eve Chat Template";
+const title = "amogaaichat";
 const description = "Build your own chat agent with eve.";
 const ogImage = {
   alt: title,
   height: 630,
-  url: "/eve-chat-template-og.png",
+  url: "/amogaaichat-og.png",
   width: 1200,
 };
 
