@@ -4,7 +4,7 @@ Version: 0.1.0 · Updated: 2026-12-15
 
 | File / folder | Purpose | Remarks | Revision | Change log |
 |---|---|---|---|---|
-| apps/web/ | Web app (Next.js) | Code still lives here; moves to core/ and plugins/ step by step | 0.1.0 | Initial |
+| apps/web/ | Web app shell (Next.js) | Pages, routes, root layout, server actions; imports from core/ and plugins/ | 0.2.0 | Code moved to core/ and plugins/ |
 | core/ | amogaaichat core | events, chat-ui, renderer, catalog, theme, storage, auth, admin, plugin-loader | 0.1.0 | Initial (docs) |
 | plugins/agents/ | Core add-on: agents | registry, adapters, template, ai-sdk-agents, eve-agents, external-agents | 0.1.0 | Initial (docs) |
 | plugins/agents/adapters/eve/ | Eve adapter | Active (server proxy) | 0.1.0 | Initial |

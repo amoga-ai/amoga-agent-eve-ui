@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - 2026-12-15
+- Moved code into the structure: core/events, core/storage, core/theme, core/auth, core/catalog, core/renderer, core/chat-ui, core/admin; plugins/agents/registry, plugins/agents/adapters/eve, plugins/agents/eve-agents/flight-booking/ui; config/agent-settings.json.
+- apps/web is now the Next.js shell (pages, routes, layout, server actions).
+- Renamed to amogaaichatcore (repo, package); chat history key migrated.
+- Removed unused eve-auth.ts and the template footer.
+
 ## 0.1.0 - 2026-12-15
 - AI UI mode switch: ui.mode (fixed / ai) per agent in agent-settings.json; AI cards with json-render.
 - amogaaichat structure added: core/, plugins/ (agents, observability-signoz, mobile-apps), agent-plugins/, docs/STRUCTURE.md.

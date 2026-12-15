@@ -1,3 +1,5 @@
 # core
 
-amogaaichat core: small, always there. Code still lives in apps/web; it moves here step by step.
+amogaaichat core: events, storage, auth, theme, catalog, renderer, chat-ui, admin, plugin-loader (planned).
+
+apps/web is the Next.js shell: pages and routes import from core/ and plugins/.
