@@ -28,8 +28,8 @@ import {
 } from "@/components/chat/conversation";
 import { IntegrationsMenu } from "@/components/chat/integrations-menu";
 import { AgentMessage } from "@/components/chat/message";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Button } from "@core/theme/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@core/theme/ui/tooltip";
 import { getChatMessageLengthError } from "@/lib/chat/limits";
 import {
   appendClientChatEvent,

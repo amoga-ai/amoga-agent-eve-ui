@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AuthDisplayPreHydrationHead } from "@/components/auth/auth-display";
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@core/theme/theme-provider";
+import { TooltipProvider } from "@core/theme/ui/tooltip";
 import "./globals.css";
 
 const title = "amogaaichat";

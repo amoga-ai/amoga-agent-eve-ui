@@ -1,7 +1,7 @@
 import { ArrowUpIcon, HammerIcon, MenuIcon, PanelLeftIcon, PlusIcon } from "lucide-react";
 import { TemplateFooterLinks } from "@/components/chat/template-footer-links";
-import { VercelIcon } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { VercelIcon } from "@core/theme/icons";
+import { cn } from "@core/theme/utils";
 
 const activeRowClass = "bg-muted/50 text-foreground";
 const inactiveRowClass = "text-muted-foreground";

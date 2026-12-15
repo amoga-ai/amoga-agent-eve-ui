@@ -2,16 +2,16 @@
 
 import type { ComponentType } from "react";
 import { HammerIcon } from "lucide-react";
-import { LinearIcon, NotionIcon, SentryIcon } from "@/components/icons";
+import { LinearIcon, NotionIcon, SentryIcon } from "@core/theme/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@core/theme/ui/dropdown-menu";
 import type { EnabledConnections } from "@/app/_components/chat-shell-context";
 import type { SetupStatus } from "@core/storage/types";
-import { cn } from "@/lib/utils";
+import { cn } from "@core/theme/utils";
 
 type ConnectionItem = {
   readonly key: keyof EnabledConnections;

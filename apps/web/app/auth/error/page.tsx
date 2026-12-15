@@ -1,7 +1,7 @@
 import { AlertCircleIcon, ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@core/theme/ui/button";
 
 const SETUP_DOCS_URL =
   "https://github.com/amoga-ai/amoga-agent-eve-ui/blob/main/docs/deploy.md";

@@ -3,10 +3,10 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useState } from "react";
 import { Loader2Icon } from "lucide-react";
-import { VercelIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { VercelIcon } from "@core/theme/icons";
+import { Button } from "@core/theme/ui/button";
 import { authClient } from "@/lib/auth-client";
-import { cn } from "@/lib/utils";
+import { cn } from "@core/theme/utils";
 
 export function SignInButton({
   callbackPath,

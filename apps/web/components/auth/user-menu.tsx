@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { VercelIcon } from "@/components/icons";
+import { VercelIcon } from "@core/theme/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@core/theme/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
 import type { AuthMode, Viewer } from "@core/storage/types";
 import { ActivityIcon, ChevronsUpDownIcon, Loader2Icon, LogOutIcon } from "lucide-react";

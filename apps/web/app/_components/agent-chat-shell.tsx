@@ -24,8 +24,8 @@ import {
 import { AuthDisplayLoggedOut } from "@/components/auth/auth-display";
 import { SignInModal } from "@/components/auth/sign-in-modal";
 import { ChatSidebar } from "@/components/chat/sidebar";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Button } from "@core/theme/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@core/theme/ui/tooltip";
 import {
   parseSidebarOpen,
   serializeSidebarOpen,
@@ -34,7 +34,7 @@ import {
 } from "@/lib/chat/sidebar-state";
 import { deleteClientChat, listClientChats } from "@/lib/chat/persistence-client";
 import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
-import { cn } from "@/lib/utils";
+import { cn } from "@core/theme/utils";
 
 export function AgentChatShell({
   children,

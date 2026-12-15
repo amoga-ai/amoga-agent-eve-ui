@@ -8,7 +8,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@core/theme/ui/dropdown-menu";
 import { setSelectedAgentId, useSelectedAgentId, syncSelectedAgent } from "@/lib/agents/selected-agent";
 import type { AgentSummary } from "@/lib/agents/registry";
 

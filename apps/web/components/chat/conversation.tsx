@@ -3,8 +3,8 @@
 import { ArrowDownIcon } from "lucide-react";
 import { useCallback, type ComponentProps } from "react";
 import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@core/theme/ui/button";
+import { cn } from "@core/theme/utils";
 
 export function ChatConversation({ className, ...props }: ComponentProps<typeof StickToBottom>) {
   return (

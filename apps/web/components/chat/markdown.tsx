@@ -6,7 +6,7 @@ import { math } from "@streamdown/math";
 import { mermaid } from "@streamdown/mermaid";
 import { memo, type ComponentProps } from "react";
 import { Streamdown } from "streamdown";
-import { cn } from "@/lib/utils";
+import { cn } from "@core/theme/utils";
 
 const streamdownPlugins = { cjk, code, math, mermaid };
 

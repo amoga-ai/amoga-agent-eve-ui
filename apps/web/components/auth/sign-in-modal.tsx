@@ -3,14 +3,14 @@
 import { LockKeyholeIcon } from "lucide-react";
 import { PasswordSignInForm } from "@/components/auth/password-sign-in-form";
 import { SignInButton } from "@/components/auth/sign-in-button";
-import { VercelIcon } from "@/components/icons";
+import { VercelIcon } from "@core/theme/icons";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@core/theme/ui/dialog";
 import type { AuthMode } from "@core/storage/types";
 
 export function SignInModal({

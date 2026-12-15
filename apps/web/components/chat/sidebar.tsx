@@ -5,16 +5,16 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { AuthDisplayLoggedIn, AuthDisplayLoggedOut } from "@/components/auth/auth-display";
 import { UserMenu } from "@/components/auth/user-menu";
-import { VercelIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { VercelIcon } from "@core/theme/icons";
+import { Button } from "@core/theme/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@core/theme/ui/dropdown-menu";
 import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
-import { cn } from "@/lib/utils";
+import { cn } from "@core/theme/utils";
 
 const activeRowClass = "bg-muted/50 text-foreground hover:bg-muted/60";
 const inactiveRowClass = "text-muted-foreground hover:bg-muted/50 hover:text-foreground";
