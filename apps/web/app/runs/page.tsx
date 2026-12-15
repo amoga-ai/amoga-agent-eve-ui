@@ -8,7 +8,7 @@ import {
 } from "@ui-sdk/react/segmented-control";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AdminHeader } from "@/components/admin/admin-header";
+import { AdminHeader } from "@core/admin/components/admin-header";
 import "@core/theme/ui-sdk/tokens.css";
 import "@core/theme/ui-sdk/base.css";
 import "@core/theme/ui-sdk/button.css";

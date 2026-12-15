@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { hasChatSession } from "@core/auth/require-session";
 import { getAgentConfig } from "@plugins/agents/registry/settings";
-import { getRunDetails } from "@/lib/runs/workflow-db";
+import { getRunDetails } from "@core/admin/workflow-db";
 
 export async function GET(request: Request, { params }: { params: Promise<{ runId: string }> }) {
   if (!(await hasChatSession())) {

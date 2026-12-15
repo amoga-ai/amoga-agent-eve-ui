@@ -5,7 +5,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import "@core/theme/ui-sdk/tokens.css";
 import "@core/theme/ui-sdk/base.css";
-import { AdminHeader } from "@/components/admin/admin-header";
+import { AdminHeader } from "@core/admin/components/admin-header";
 
 type Run = {
   id: string;
