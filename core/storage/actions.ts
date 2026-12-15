@@ -10,11 +10,11 @@ import {
   markChatPendingMessage,
   saveChatSnapshot,
   saveChatSessionState,
-} from "@core/storage/db/queries";
-import { assertChatMessageLength } from "@core/chat-ui/lib/limits";
-import { RateLimitError, enforceRateLimit } from "@/lib/rate-limit";
-import { getServerViewer } from "@core/auth/session";
-import { getSetupStatus } from "@core/auth/setup";
+} from "./db/queries";
+import { assertChatMessageLength } from "../chat-ui/lib/limits";
+import { RateLimitError, enforceRateLimit } from "./rate-limit";
+import { getServerViewer } from "../auth/session";
+import { getSetupStatus } from "../auth/setup";
 
 const SEND_LIMIT = 25;
 const SEND_WINDOW_SECONDS = 60 * 60;

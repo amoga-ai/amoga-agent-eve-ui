@@ -39,7 +39,7 @@ import {
   markClientChatPendingMessage,
   saveClientChatSession,
   saveClientChatSnapshot,
-} from "@/lib/chat/persistence-client";
+} from "../storage/persistence-client";
 import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import { AgentSelector } from "@core/chat-ui/components/agent-selector";
 import { AgentWelcome } from "@core/chat-ui/components/agent-welcome";

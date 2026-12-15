@@ -9,4 +9,6 @@ Chat history storage: browser local storage now, Postgres (production mode) late
 | local-store.ts | Browser storage (key amogaaichat:chats, migrates the old key) |
 | db/ | Postgres: client, schema, queries, migrations (drizzle) |
 
-Still in apps/web: lib/chat/persistence-client.ts (calls the server actions in app/actions/chat.ts).
+| actions.ts | Server actions: save, load, list, delete chats (database mode) |
+| persistence-client.ts | Picks browser or database storage for the chat UI |
+| rate-limit.ts | Rate limits for chat writes (Upstash Redis) |

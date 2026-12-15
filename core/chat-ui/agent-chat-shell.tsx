@@ -32,7 +32,7 @@ import {
   SIDEBAR_COOKIE_MAX_AGE,
   SIDEBAR_COOKIE_NAME,
 } from "@core/chat-ui/lib/sidebar-state";
-import { deleteClientChat, listClientChats } from "@/lib/chat/persistence-client";
+import { deleteClientChat, listClientChats } from "../storage/persistence-client";
 import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
 import { cn } from "@core/theme/utils";
 

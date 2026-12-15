@@ -21,7 +21,7 @@ import {
   readPendingChatMessage,
   writePendingChatMessage,
 } from "@core/chat-ui/lib/provisional-chat";
-import { createClientChat, getClientChat } from "@/lib/chat/persistence-client";
+import { createClientChat, getClientChat } from "../storage/persistence-client";
 import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import {
   getChatAgentId,

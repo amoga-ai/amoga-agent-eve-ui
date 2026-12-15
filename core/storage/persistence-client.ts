@@ -10,7 +10,7 @@ import {
   markChatPendingMessageAction,
   saveChatSessionStateAction,
   saveChatSnapshotAction,
-} from "@/app/actions/chat";
+} from "./actions";
 import {
   appendLocalChatEvent,
   clearLocalChatPendingMessage,
@@ -21,8 +21,8 @@ import {
   markLocalChatPendingMessage,
   saveLocalChatSession,
   saveLocalChatSnapshot,
-} from "@core/storage/local-store";
-import type { StorageMode } from "@core/storage/types";
+} from "./local-store";
+import type { StorageMode } from "./types";
 
 export function listClientChats(storageMode: StorageMode) {
   return storageMode === "browser" ? listLocalChats() : [];
