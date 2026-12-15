@@ -123,7 +123,6 @@ function AgentMessageParts({
 
     const toolUi = part.type === "tool" ? agentUis.find((ui) => ui.matchesTool(part)) : undefined;
 
-    // AI UI mode: the AI card replaces the fixed flight cards; a booking waiting for approval still shows Approve / Deny.
     if (hasAiUi && part.type === "tool" && toolUi && !toolUi.showInAiMode?.(part)) {
       return;
     }
