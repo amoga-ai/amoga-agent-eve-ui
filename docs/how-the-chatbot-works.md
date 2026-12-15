@@ -1,3 +1,5 @@
+> Note: written for the original Eve chat template. File paths changed in v0.2.0 (code moved to core/ and plugins/); see docs/STRUCTURE.md for current locations.
+
 # How the Chatbot Works
 
 This document explains amogaaichat (started from the eve chat template) end to end. It is written for

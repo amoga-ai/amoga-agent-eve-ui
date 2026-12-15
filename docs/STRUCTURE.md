@@ -9,7 +9,7 @@ Version: 0.1.0 · Updated: 2026-12-15
 | plugins/agents/ | Core add-on: agents | registry, adapters, template, ai-sdk-agents, eve-agents, external-agents | 0.1.0 | Initial (docs) |
 | plugins/agents/adapters/eve/ | Eve adapter | Active (server proxy) | 0.1.0 | Initial |
 | plugins/agents/adapters/ai-sdk, ag-ui, ai-api/ | Other adapters | Planned | 0.1.0 | Initial |
-| plugins/agents/eve-agents/flight-booking/ | Flight agent (API) | Code: eve-flight-agent repo; info: GET /info | 0.1.0 | Initial |
+| plugins/agents/eve-agents/flight-booking/ | Flight agent (API) | Code: amogaagentcore repo; info: GET /info | 0.1.0 | Initial |
 | plugins/agents/eve-agents/personal/ | Personal agent (API) | Registry entry in agent-settings.json | 0.1.0 | Initial |
 | plugins/observability-signoz/ | Core add-on: SigNoz | Planned | 0.1.0 | Initial |
 | plugins/mobile-apps/ | Core add-on: mobile | Planned | 0.1.0 | Initial |

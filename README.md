@@ -4,7 +4,7 @@ One chat UI for any agent: Eve agents, AI SDK agents and external agents, with o
 Started from the Eve chat template.
 
 ## Structure
-- apps/web/ — Next.js web app (code moves into core/ and plugins/ step by step)
+- apps/web/ — Next.js shell: pages, routes, layout, server actions (imports core/ and plugins/)
 - core/ — chat core: events, chat-ui, renderer, catalog, theme, storage, auth, admin, plugin-loader
 - plugins/ — app plugins: agents (registry, adapters, agent types), observability-signoz, mobile-apps
 - agent-plugins/ — skills and tools packs (Agent Plugins spec)
@@ -12,7 +12,7 @@ Started from the Eve chat template.
 
 ## Agents
 Registered in config/agent-settings.json (URL, auth env names, welcome, UI mode, channels, users).
-Agent template: github.com/amoga-ai/eve-flight-agent (amogaagent boilerplate).
+Agent template: github.com/amoga-ai/amogaagentcore (amogaagentcore boilerplate).
 
 ## Run locally
 1. pnpm install

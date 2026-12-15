@@ -1,7 +1,7 @@
 # template
 
 Standard agent folder, created for every agent added to this chat.
-Reference implementation: github.com/amoga-ai/eve-flight-agent (amogaagent boilerplate).
+Reference implementation: github.com/amoga-ai/amogaagentcore (amogaagentcore boilerplate).
 
 agent.json, settings.json, models.json, welcome.json, channels.json, README.md, CHANGELOG.md, .env.example
 flows/, ui/, skills/, mcp/, tools/, api/, memory/, ontology/, knowledge/, files/, sub-agents/, plugins/,
