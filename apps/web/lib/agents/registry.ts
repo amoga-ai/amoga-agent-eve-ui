@@ -8,14 +8,14 @@ import {
 
 export type { AgentConfig } from "./settings";
 
-export type AgentSummary = Pick<AgentConfig, "id" | "name" | "description" | "welcome">;
+export type AgentSummary = Pick<AgentConfig, "id" | "name" | "description" | "welcome" | "ui">;
 
 // All agents from the settings JSON, default agent first.
 export function listAgents(): AgentSummary[] {
   const { agents, defaultAgent } = getAgentSettings();
   return [...agents]
     .sort((a, b) => Number(b.id === defaultAgent) - Number(a.id === defaultAgent))
-    .map(({ id, name, description, welcome }) => ({ id, name, description, welcome }));
+    .map(({ id, name, description, welcome, ui }) => ({ id, name, description, welcome, ui }));
 }
 
 export function getAgent(id: string): AgentConfig | null {

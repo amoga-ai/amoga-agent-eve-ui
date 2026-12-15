@@ -44,6 +44,7 @@ import type { ActiveChat, SetupStatus } from "@/lib/chat/types";
 import { AgentSelector } from "@/components/chat/agent-selector";
 import { AgentWelcome } from "@/components/chat/agent-welcome";
 import { FlightChatProvider, getFlightChatState } from "@/components/flight/flight-chat-context";
+import { AgentUiModeContext, getAgentUiMode, useAgentUiMode } from "@/lib/agents/use-agent-ui-mode";
 
 export type DraftHandlers = {
   readonly clearDraft: () => void;
@@ -106,6 +107,7 @@ export function AgentChatSession({
     touchChat,
     viewer,
   } = useChatShell();
+  const uiMode = useAgentUiMode(agentId);
   const [activeChatId, setActiveChatId] = useState(activeChat?.id ?? chatId ?? null);
   const [clientError, setClientError] = useState<string | null>(null);
   const [dismissedError, setDismissedError] = useState<string | null>(null);
@@ -417,11 +419,16 @@ export function AgentChatSession({
       }
 
       try {
+        const sendUiMode = await getAgentUiMode(agentId);
         await agent.send(message, {
           turnPolicy: activeTurn(agent.view) !== undefined ? "steer" : undefined,
-          clientContext: viewer
-            ? `The signed-in user is ${viewer.name} (username: ${viewer.id}).`
-            : undefined,
+          clientContext:
+            [
+              viewer ? `The signed-in user is ${viewer.name} (username: ${viewer.id}).` : null,
+              sendUiMode === "ai" ? "UI mode: ai. Show results with the render_ui tool." : null,
+            ]
+              .filter(Boolean)
+              .join("\n") || undefined,
         });
       } catch (error) {
         if (isAbortError(error)) {
@@ -449,6 +456,7 @@ export function AgentChatSession({
       onPendingUserMessageSettled,
       touchChat,
       viewer,
+      uiMode
     ],
   );
 
@@ -625,33 +633,35 @@ export function AgentChatSession({
             <BlankChatBody />
           ) : (
             <FlightChatProvider value={flightChatState}>
-              <ChatConversation>
-                <ChatConversationContent>
-                  {visibleMessages.map((message) => (
-                    <AgentMessage
-                      canRespond={
-                        !isResuming && !isWaitingForAuthorization && Boolean(viewer) && isSetupReady
-                      }
-                      key={message.id}
-                      message={message}
-                      onAnswers={handleAnswers}
-                      onSend={(text) => void sendMessage(text, { clearDraft: () => { }, restoreDraft: () => { } })}
-                    />
-                  ))}
-                  {pendingAuthorizations.map((authorization) => (
-                    <ConnectionAuthorizationPrompt
-                      authorization={authorization}
-                      isSkipping={skippingAuthorizationKey === authorization.key}
-                      key={authorization.key}
-                      onSkip={handleSkipAuthorization}
-                    />
-                  ))}
-                  {thinkingPresence.shouldRender ? (
-                    <ThinkingMessage isVisible={thinkingPresence.isVisible} />
-                  ) : null}
-                </ChatConversationContent>
-                <ChatScrollButton />
-              </ChatConversation>
+              <AgentUiModeContext.Provider value={uiMode}>
+                <ChatConversation>
+                  <ChatConversationContent>
+                    {visibleMessages.map((message) => (
+                      <AgentMessage
+                        canRespond={
+                          !isResuming && !isWaitingForAuthorization && Boolean(viewer) && isSetupReady
+                        }
+                        key={message.id}
+                        message={message}
+                        onAnswers={handleAnswers}
+                        onSend={(text) => void sendMessage(text, { clearDraft: () => { }, restoreDraft: () => { } })}
+                      />
+                    ))}
+                    {pendingAuthorizations.map((authorization) => (
+                      <ConnectionAuthorizationPrompt
+                        authorization={authorization}
+                        isSkipping={skippingAuthorizationKey === authorization.key}
+                        key={authorization.key}
+                        onSkip={handleSkipAuthorization}
+                      />
+                    ))}
+                    {thinkingPresence.shouldRender ? (
+                      <ThinkingMessage isVisible={thinkingPresence.isVisible} />
+                    ) : null}
+                  </ChatConversationContent>
+                  <ChatScrollButton />
+                </ChatConversation>
+              </AgentUiModeContext.Provider>
             </FlightChatProvider>
           )}
         </>

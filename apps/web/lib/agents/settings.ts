@@ -21,6 +21,9 @@ const agentSchema = z.object({
   welcome: z
     .object({ title: z.string().min(1), prompts: z.array(z.string().min(1)).max(6) })
     .optional(),
+  ui: z
+    .object({ mode: z.enum(["fixed", "ai"]).default("fixed") })
+    .default({ mode: "fixed" }),
   allowedUsers: z.array(z.string().min(1)).min(1),
   apiKeys: z
     .array(z.object({ label: z.string().min(1), keyEnv: z.string().min(1) }))

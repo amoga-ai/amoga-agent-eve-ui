@@ -9,6 +9,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { FlightToolCard, isFlightCard } from "@/components/flight/flight-cards";
+import { AiUiCard } from "@/components/ai-ui/ai-ui-card";
+import { useContext } from "react";
+import { AgentUiModeContext } from "@/lib/agents/use-agent-ui-mode";
 
 const STREAM_TEXT_TICK_MS = 60;
 const STREAM_TEXT_CACHE_LIMIT = 40;
@@ -103,7 +106,29 @@ function AgentMessageParts({
     );
     pendingTools = [];
   };
+  const uiMode = useContext(AgentUiModeContext);
+  const hasAiUi = uiMode === "ai" || parts.some((p) => p.type === "tool" && p.name === "render_ui");
   parts.forEach((part, index) => {
+    if (part.type === "tool" && part.name === "render_ui") {
+      flushTools();
+      if (part.state === "completed") {
+        const output = (part as { output?: { spec?: unknown } }).output;
+        pendingCards.push(
+          <AiUiCard key={`ai-ui:${part.callId}`} spec={output?.spec} onSend={canRespond ? onSend : undefined} />,
+        );
+      }
+      return;
+    }
+
+    // AI UI mode: the AI card replaces the fixed flight cards; a booking waiting for approval still shows Approve / Deny.
+    if (
+      hasAiUi &&
+      part.type === "tool" &&
+      isFlightCard(part) &&
+      !(part.name === "book_flight" && part.interaction?.status === "open")
+    ) {
+      return;
+    }
     if (part.type === "tool" && isFlightCard(part)) {
       flushTools();
       pendingCards.push(
