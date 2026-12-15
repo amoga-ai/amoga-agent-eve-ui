@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getUserConfig } from "./settings";
+import { getUserConfig } from "@plugins/agents/registry/settings";
 import {
   getChatPassword,
   PASSWORD_SESSION_COOKIE_NAME,

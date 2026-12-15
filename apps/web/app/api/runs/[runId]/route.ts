@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { hasChatSession } from "@/lib/agents/require-session";
-import { getAgentConfig } from "@/lib/agents/settings";
+import { getAgentConfig } from "@plugins/agents/registry/settings";
 import { getRunDetails } from "@/lib/runs/workflow-db";
 
 export async function GET(request: Request, { params }: { params: Promise<{ runId: string }> }) {

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import defaultSettings from "../../config/agent-settings.json";
+import defaultSettings from "../../../config/agent-settings.json";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 const authSchema = z.discriminatedUnion("type", [

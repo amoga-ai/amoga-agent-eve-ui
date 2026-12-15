@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import type { AgentConfig } from "../agents/settings";
+import type { AgentConfig } from "@plugins/agents/registry/settings";
 
 const pools = new Map<string, Pool>();
 

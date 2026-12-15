@@ -1,4 +1,4 @@
-# amogaaichat boilerplate: file structure
+# amogaaichatcore boilerplate: file structure
 
 Version: 0.1.0 · Updated: 2026-12-15
 
@@ -15,7 +15,7 @@ Version: 0.1.0 · Updated: 2026-12-15
 | plugins/mobile-apps/ | Core add-on: mobile | Planned | 0.1.0 | Initial |
 | plugins/*/plugin.json | Plugin manifest | name, type, version, status | 0.1.0 | Initial |
 | agent-plugins/ | Skills and tools packs | Agent Plugins spec v1 | 0.1.0 | Initial |
-| apps/web/config/agent-settings.json | Agent registry and users | No secrets (env names only) | 0.1.0 | Existing |
+| config/agent-settings.json | Agent registry and users | No secrets (env names only) | 0.1.0 | Existing |
 | config/plugins.json | Installed plugins and status | Points to the agent registry | 0.1.0 | Initial |
 | docs/deploy.md | Coolify deploy guide | Replaces the Vercel guide | 0.1.0 | Initial |
 | docs/STRUCTURE.md | This file | Update with every structure change | 0.1.0 | Initial |

@@ -11,7 +11,7 @@ import { cn } from "@core/theme/utils";
 import { FlightToolCard, isFlightCard } from "@/components/flight/flight-cards";
 import { AiUiCard } from "@/components/ai-ui/ai-ui-card";
 import { useContext } from "react";
-import { AgentUiModeContext } from "@/lib/agents/use-agent-ui-mode";
+import { AgentUiModeContext } from "@plugins/agents/registry/use-agent-ui-mode";
 
 const STREAM_TEXT_TICK_MS = 60;
 const STREAM_TEXT_CACHE_LIMIT = 40;

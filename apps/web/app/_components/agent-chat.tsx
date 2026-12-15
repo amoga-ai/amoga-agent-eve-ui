@@ -44,7 +44,7 @@ import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import { AgentSelector } from "@/components/chat/agent-selector";
 import { AgentWelcome } from "@/components/chat/agent-welcome";
 import { FlightChatProvider, getFlightChatState } from "@/components/flight/flight-chat-context";
-import { AgentUiModeContext, getAgentUiMode, useAgentUiMode } from "@/lib/agents/use-agent-ui-mode";
+import { AgentUiModeContext, getAgentUiMode, useAgentUiMode } from "@plugins/agents/registry/use-agent-ui-mode";
 
 export type DraftHandlers = {
   readonly clearDraft: () => void;

@@ -2,4 +2,4 @@
 
 Personal Agent (Eve agent, runs as API).
 
-- Registry entry: apps/web/config/agent-settings.json (id: personal)
+- Registry entry: config/agent-settings.json (id: personal)

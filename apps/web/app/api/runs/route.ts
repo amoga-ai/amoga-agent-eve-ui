@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminSession } from "@/lib/agents/require-session";
-import { getAgentSettings } from "@/lib/agents/settings";
+import { getAgentSettings } from "@plugins/agents/registry/settings";
 import { listRuns } from "@/lib/runs/workflow-db";
 
 export async function GET() {

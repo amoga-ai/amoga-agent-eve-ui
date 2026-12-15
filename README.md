@@ -1,4 +1,4 @@
-# amogaaichat boilerplate
+# amogaaichatcore boilerplate
 
 One chat UI for any agent: Eve agents, AI SDK agents and external agents, with our components and theme.
 Started from the Eve chat template.
@@ -11,7 +11,7 @@ Started from the Eve chat template.
 - docs/STRUCTURE.md — file table with purpose, remarks, revision, change log
 
 ## Agents
-Registered in apps/web/config/agent-settings.json (URL, auth env names, welcome, UI mode, channels, users).
+Registered in config/agent-settings.json (URL, auth env names, welcome, UI mode, channels, users).
 Agent template: github.com/amoga-ai/eve-flight-agent (amogaagent boilerplate).
 
 ## Run locally

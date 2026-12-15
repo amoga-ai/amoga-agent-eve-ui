@@ -1,6 +1,6 @@
 import { hasChatSession } from "@/lib/agents/require-session";
-import { agentAuthHeader, agentBaseUrl, getAgent } from "@/lib/agents/registry";
-import { hasValidAgentKey } from "@/lib/agents/settings";
+import { agentAuthHeader, agentBaseUrl, getAgent } from "@plugins/agents/registry/registry";
+import { hasValidAgentKey } from "@plugins/agents/registry/settings";
 
 type Context = { params: Promise<{ agentId: string; path: string[] }> };
 

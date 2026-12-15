@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useEffect } from "react";
-import { setSelectedAgentId } from "@/lib/agents/selected-agent";
+import { setSelectedAgentId } from "@plugins/agents/registry/selected-agent";
 
 export default function AgentLinkPage() {
   return (

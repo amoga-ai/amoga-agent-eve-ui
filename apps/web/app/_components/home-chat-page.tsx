@@ -14,7 +14,7 @@ import { getChatMessageLengthError } from "@/lib/chat/limits";
 import { createProvisionalChatId, writePendingChatMessage } from "@/lib/chat/provisional-chat";
 import type { SetupStatus } from "@core/storage/types";
 import { AgentWelcome } from "@/components/chat/agent-welcome";
-import { useSelectedAgentId } from "@/lib/agents/selected-agent";
+import { useSelectedAgentId } from "@plugins/agents/registry/selected-agent";
 
 const IDLE_CONTROLLER_STATUS: AgentChatControllerStatus = {
   isBusy: false,

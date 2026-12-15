@@ -4,5 +4,5 @@
     { "name": "observability-signoz", "path": "plugins/observability-signoz", "status": "planned" },
     { "name": "mobile-apps", "path": "plugins/mobile-apps", "status": "planned" }
   ],
-  "agentRegistry": "apps/web/config/agent-settings.json"
+  "agentRegistry": "config/agent-settings.json"
 }

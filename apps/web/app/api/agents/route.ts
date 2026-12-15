@@ -1,5 +1,5 @@
 import { hasChatSession } from "@/lib/agents/require-session";
-import { listAgents } from "@/lib/agents/registry";
+import { listAgents } from "@plugins/agents/registry/registry";
 
 export async function GET() {
   if (!(await hasChatSession())) {

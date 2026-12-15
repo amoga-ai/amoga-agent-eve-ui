@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { hasChatSession } from "@/lib/agents/require-session";
-import { agentUrl, getAgentConfig } from "@/lib/agents/settings";
+import { agentUrl, getAgentConfig } from "@plugins/agents/registry/settings";
 
 export async function GET(
   request: Request,

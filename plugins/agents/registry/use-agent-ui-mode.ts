@@ -1,4 +1,4 @@
-// lib/agents/use-agent-ui-mode.ts: looks up each agent's UI mode ("fixed" or "ai") once, shared across the page; send code can await it.
+// plugins/agents/registry/use-agent-ui-mode.ts: looks up each agent's UI mode ("fixed" or "ai") once, shared across the page; send code can await it.
 "use client";
 
 import { useEffect, useState } from "react";

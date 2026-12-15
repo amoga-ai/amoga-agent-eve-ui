@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import "@/styles/ui-sdk/tokens.css";
 import "@/styles/ui-sdk/base.css";
 import "@/styles/ui-sdk/button.css";
-import { syncSelectedAgent } from "@/lib/agents/selected-agent";
+import { syncSelectedAgent } from "@plugins/agents/registry/selected-agent";
 
 type AgentSummary = {
   id: string;

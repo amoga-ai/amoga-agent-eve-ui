@@ -28,7 +28,7 @@ import {
   setChatAgentId,
   setSelectedAgentId,
   useSelectedAgentId,
-} from "@/lib/agents/selected-agent";
+} from "@plugins/agents/registry/selected-agent";
 
 const IDLE_CONTROLLER_STATUS: AgentChatControllerStatus = {
   isBusy: false,

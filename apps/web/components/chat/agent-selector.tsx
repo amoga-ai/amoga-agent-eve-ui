@@ -9,8 +9,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@core/theme/ui/dropdown-menu";
-import { setSelectedAgentId, useSelectedAgentId, syncSelectedAgent } from "@/lib/agents/selected-agent";
-import type { AgentSummary } from "@/lib/agents/registry";
+import { setSelectedAgentId, useSelectedAgentId, syncSelectedAgent } from "@plugins/agents/registry/selected-agent";
+import type { AgentSummary } from "@plugins/agents/registry/registry";
 
 export function AgentSelector() {
   const router = useRouter();
