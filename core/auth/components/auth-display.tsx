@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AUTH_HINT_COOKIE_NAME, AUTH_HINT_COOKIE_VALUE } from "@/lib/auth-hint";
+import { AUTH_HINT_COOKIE_NAME, AUTH_HINT_COOKIE_VALUE } from "../auth-hint";
 
 const AUTH_DISPLAY_ATTRIBUTE = "data-eve-auth-display";
 

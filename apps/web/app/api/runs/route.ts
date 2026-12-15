@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdminSession } from "@/lib/agents/require-session";
+import { isAdminSession } from "@core/auth/require-session";
 import { getAgentSettings } from "@plugins/agents/registry/settings";
 import { listRuns } from "@/lib/runs/workflow-db";
 

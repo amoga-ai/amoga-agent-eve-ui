@@ -1,8 +1,8 @@
 import { headers } from "next/headers";
 import { auth } from "./auth";
-import type { SetupStatus, Viewer } from "@core/storage/types";
+import type { SetupStatus, Viewer } from "../storage/types";
 import { getPasswordSessionUserFromHeaders } from "./password-auth";
-import { getUserConfig } from "@plugins/agents/registry/settings";
+import { getUserConfig } from "../../plugins/agents/registry/settings";
 import { getSetupStatus } from "./setup";
 
 const PASSWORD_VIEWER: Viewer = {

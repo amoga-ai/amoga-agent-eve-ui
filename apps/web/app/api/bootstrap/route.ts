@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { listChatsPageByUser } from "@core/storage/db/queries";
-import { getServerViewer } from "@/lib/session";
-import { getSetupStatus } from "@/lib/setup";
+import { getServerViewer } from "@core/auth/session";
+import { getSetupStatus } from "@core/auth/setup";
 
 export async function GET() {
   const setupStatus = await getSetupStatus();

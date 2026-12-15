@@ -1,4 +1,4 @@
-import { hasChatSession } from "@/lib/agents/require-session";
+import { hasChatSession } from "@core/auth/require-session";
 import { agentAuthHeader, agentBaseUrl, getAgent } from "@plugins/agents/registry/registry";
 import { hasValidAgentKey } from "@plugins/agents/registry/settings";
 

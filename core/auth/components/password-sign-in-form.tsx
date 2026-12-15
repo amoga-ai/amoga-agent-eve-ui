@@ -2,8 +2,8 @@
 
 import { Loader2Icon } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Button } from "@core/theme/ui/button";
-import { Input } from "@core/theme/ui/input";
+import { Button } from "../../theme/ui/button";
+import { Input } from "../../theme/ui/input";
 
 export function PasswordSignInForm({
   callbackPath,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { AUTH_HINT_COOKIE_NAME, isSecureAuthHintCookie } from "@/lib/auth-hint";
-import { hasSameOriginRequest, PASSWORD_SESSION_COOKIE_NAME } from "@/lib/password-auth";
+import { AUTH_HINT_COOKIE_NAME, isSecureAuthHintCookie } from "@core/auth/auth-hint";
+import { hasSameOriginRequest, PASSWORD_SESSION_COOKIE_NAME } from "@core/auth/password-auth";
 
 export async function POST(request: Request) {
   if (!hasSameOriginRequest(request)) {

@@ -3,7 +3,7 @@ import { Roboto, Playfair_Display, Fira_Code } from "next/font/google";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { AuthDisplayPreHydrationHead } from "@/components/auth/auth-display";
+import { AuthDisplayPreHydrationHead } from "@core/auth/components/auth-display";
 import { ThemeProvider } from "@core/theme/theme-provider";
 import { TooltipProvider } from "@core/theme/ui/tooltip";
 import "./globals.css";

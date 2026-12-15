@@ -4,8 +4,8 @@ import { AgentChatRouteSync } from "@/app/_components/agent-chat-route-sync";
 import { SessionChatPage } from "@/app/_components/session-chat-page";
 import { isProvisionalChatId } from "@/lib/chat/provisional-chat";
 import { getChatForUser } from "@core/storage/db/queries";
-import { getServerViewer } from "@/lib/session";
-import { getSetupStatus } from "@/lib/setup";
+import { getServerViewer } from "@core/auth/session";
+import { getSetupStatus } from "@core/auth/setup";
 
 export default async function ChatPage({
   params,

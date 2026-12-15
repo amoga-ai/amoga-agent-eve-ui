@@ -3,8 +3,8 @@
 import { ArrowRightIcon, EllipsisIcon, PanelLeftIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { AuthDisplayLoggedIn, AuthDisplayLoggedOut } from "@/components/auth/auth-display";
-import { UserMenu } from "@/components/auth/user-menu";
+import { AuthDisplayLoggedIn, AuthDisplayLoggedOut } from "@core/auth/components/auth-display";
+import { UserMenu } from "@core/auth/components/user-menu";
 import { VercelIcon } from "@core/theme/icons";
 import { Button } from "@core/theme/ui/button";
 import {

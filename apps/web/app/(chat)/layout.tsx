@@ -2,8 +2,8 @@ import { Suspense, type ReactNode } from "react";
 import { AgentChatBootstrapSync } from "@/app/_components/agent-chat-bootstrap-sync";
 import { AgentChatShell } from "@/app/_components/agent-chat-shell";
 import { listChatsPageByUser } from "@core/storage/db/queries";
-import { getServerViewer } from "@/lib/session";
-import { getInitialSetupStatus, getSetupStatus } from "@/lib/setup";
+import { getServerViewer } from "@core/auth/session";
+import { getInitialSetupStatus, getSetupStatus } from "@core/auth/setup";
 
 export default function ChatLayout({ children }: { readonly children: ReactNode }) {
   const setupStatus = getInitialSetupStatus();

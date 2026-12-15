@@ -1,7 +1,7 @@
 import type { AuthFn } from "eve/channels/auth";
-import { auth } from "./auth";
-import { getPasswordSessionFromHeaders } from "./password-auth";
-import { getSetupStatus } from "./setup";
+import { auth } from "@core/auth/auth";
+import { getPasswordSessionFromHeaders } from "@core/auth/password-auth";
+import { getSetupStatus } from "@core/auth/setup";
 
 export const betterAuthEveAuth: AuthFn<Request> = async (request) => {
   const setupStatus = await getSetupStatus();

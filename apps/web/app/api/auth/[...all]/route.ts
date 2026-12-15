@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { parseSetCookieHeader, stripSecureCookiePrefix } from "better-auth/cookies";
-import { auth } from "@/lib/auth";
+import { auth } from "@core/auth/auth";
 import {
   AUTH_HINT_COOKIE_MAX_AGE,
   AUTH_HINT_COOKIE_NAME,
   AUTH_HINT_COOKIE_VALUE,
   isSecureAuthHintCookie,
-} from "@/lib/auth-hint";
-import { getSetupStatus } from "@/lib/setup";
+} from "@core/auth/auth-hint";
+import { getSetupStatus } from "@core/auth/setup";
 
 const BETTER_AUTH_SESSION_COOKIE_NAME = "better-auth.session_token";
 

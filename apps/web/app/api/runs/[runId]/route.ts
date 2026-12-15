@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { hasChatSession } from "@/lib/agents/require-session";
+import { hasChatSession } from "@core/auth/require-session";
 import { getAgentConfig } from "@plugins/agents/registry/settings";
 import { getRunDetails } from "@/lib/runs/workflow-db";
 

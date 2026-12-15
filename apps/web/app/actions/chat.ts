@@ -13,8 +13,8 @@ import {
 } from "@core/storage/db/queries";
 import { assertChatMessageLength } from "@/lib/chat/limits";
 import { RateLimitError, enforceRateLimit } from "@/lib/rate-limit";
-import { getServerViewer } from "@/lib/session";
-import { getSetupStatus } from "@/lib/setup";
+import { getServerViewer } from "@core/auth/session";
+import { getSetupStatus } from "@core/auth/setup";
 
 const SEND_LIMIT = 25;
 const SEND_WINDOW_SECONDS = 60 * 60;

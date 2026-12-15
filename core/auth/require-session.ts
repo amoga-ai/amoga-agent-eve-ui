@@ -1,10 +1,10 @@
 import { cookies } from "next/headers";
-import { getUserConfig } from "@plugins/agents/registry/settings";
+import { getUserConfig } from "../../plugins/agents/registry/settings";
 import {
   getChatPassword,
   PASSWORD_SESSION_COOKIE_NAME,
   readPasswordSessionUser,
-} from "../password-auth";
+} from "./password-auth";
 
 // The logged-in user's id, or null. In local dev without a password, everyone is "local-dev".
 export async function getChatUserId(): Promise<string | null> {

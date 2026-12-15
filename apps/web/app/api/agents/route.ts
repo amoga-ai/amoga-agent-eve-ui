@@ -1,4 +1,4 @@
-import { hasChatSession } from "@/lib/agents/require-session";
+import { hasChatSession } from "@core/auth/require-session";
 import { listAgents } from "@plugins/agents/registry/registry";
 
 export async function GET() {

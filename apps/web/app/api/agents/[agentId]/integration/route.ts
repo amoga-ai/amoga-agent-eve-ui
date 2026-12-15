@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { hasChatSession } from "@/lib/agents/require-session";
+import { hasChatSession } from "@core/auth/require-session";
 import { agentUrl, getAgentConfig } from "@plugins/agents/registry/settings";
 
 export async function GET(

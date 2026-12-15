@@ -21,8 +21,8 @@ import {
   useChatShell,
   type EnabledConnections,
 } from "@/app/_components/chat-shell-context";
-import { AuthDisplayLoggedOut } from "@/components/auth/auth-display";
-import { SignInModal } from "@/components/auth/sign-in-modal";
+import { AuthDisplayLoggedOut } from "@core/auth/components/auth-display";
+import { SignInModal } from "@core/auth/components/sign-in-modal";
 import { ChatSidebar } from "@/components/chat/sidebar";
 import { Button } from "@core/theme/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@core/theme/ui/tooltip";

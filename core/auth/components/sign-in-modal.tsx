@@ -1,17 +1,17 @@
 "use client";
 
 import { LockKeyholeIcon } from "lucide-react";
-import { PasswordSignInForm } from "@/components/auth/password-sign-in-form";
-import { SignInButton } from "@/components/auth/sign-in-button";
-import { VercelIcon } from "@core/theme/icons";
+import { PasswordSignInForm } from "./password-sign-in-form";
+import { SignInButton } from "./sign-in-button";
+import { VercelIcon } from "../../theme/icons";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@core/theme/ui/dialog";
-import type { AuthMode } from "@core/storage/types";
+} from "../../theme/ui/dialog";
+import type { AuthMode } from "../../storage/types";
 
 export function SignInModal({
   authMode,

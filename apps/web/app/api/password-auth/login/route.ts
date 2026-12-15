@@ -5,14 +5,14 @@ import {
   PASSWORD_SESSION_COOKIE_NAME,
   PASSWORD_SESSION_MAX_AGE,
   verifyUserLogin,
-} from "@/lib/password-auth";
+} from "@core/auth/password-auth";
 import {
   AUTH_HINT_COOKIE_MAX_AGE,
   AUTH_HINT_COOKIE_NAME,
   AUTH_HINT_COOKIE_VALUE,
   isSecureAuthHintCookie,
-} from "@/lib/auth-hint";
-import { getSetupStatus } from "@/lib/setup";
+} from "@core/auth/auth-hint";
+import { getSetupStatus } from "@core/auth/setup";
 
 export async function POST(request: Request) {
   const setupStatus = await getSetupStatus();
