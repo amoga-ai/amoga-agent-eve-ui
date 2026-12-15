@@ -11,7 +11,7 @@ import {
   saveChatSnapshot,
   saveChatSessionState,
 } from "@core/storage/db/queries";
-import { assertChatMessageLength } from "@/lib/chat/limits";
+import { assertChatMessageLength } from "@core/chat-ui/lib/limits";
 import { RateLimitError, enforceRateLimit } from "@/lib/rate-limit";
 import { getServerViewer } from "@core/auth/session";
 import { getSetupStatus } from "@core/auth/setup";

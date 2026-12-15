@@ -1,5 +1,5 @@
 import { ArrowUpIcon, HammerIcon, MenuIcon, PanelLeftIcon, PlusIcon } from "lucide-react";
-import { TemplateFooterLinks } from "@/components/chat/template-footer-links";
+import { TemplateFooterLinks } from "@core/chat-ui/components/template-footer-links";
 import { VercelIcon } from "@core/theme/icons";
 import { cn } from "@core/theme/utils";
 

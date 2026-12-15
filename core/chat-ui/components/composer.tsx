@@ -12,7 +12,7 @@ import {
 } from "react";
 import { Button } from "@core/theme/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@core/theme/ui/tooltip";
-import { getChatMessageLength, MAX_CHAT_MESSAGE_CHARS } from "@/lib/chat/limits";
+import { getChatMessageLength, MAX_CHAT_MESSAGE_CHARS } from "@core/chat-ui/lib/limits";
 import { cn } from "@core/theme/utils";
 
 export function ChatComposer({

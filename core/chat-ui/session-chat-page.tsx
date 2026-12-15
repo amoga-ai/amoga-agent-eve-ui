@@ -8,19 +8,19 @@ import {
   ErrorToast,
   type AgentChatController,
   type AgentChatControllerStatus,
-} from "@/app/_components/agent-chat";
+} from "@core/chat-ui/agent-chat";
 import {
   CHAT_ROUTE_SYNC_EVENT,
   type ChatRouteSyncDetail,
 } from "@core/events/chat-ui-events";
-import { useChatShell } from "@/app/_components/chat-shell-context";
-import { ChatComposer } from "@/components/chat/composer";
+import { useChatShell } from "@core/chat-ui/chat-shell-context";
+import { ChatComposer } from "@core/chat-ui/components/composer";
 import {
   clearPendingChatMessage,
   isProvisionalChatId,
   readPendingChatMessage,
   writePendingChatMessage,
-} from "@/lib/chat/provisional-chat";
+} from "@core/chat-ui/lib/provisional-chat";
 import { createClientChat, getClientChat } from "@/lib/chat/persistence-client";
 import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import {

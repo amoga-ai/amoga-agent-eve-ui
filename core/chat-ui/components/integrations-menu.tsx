@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@core/theme/ui/dropdown-menu";
-import type { EnabledConnections } from "@/app/_components/chat-shell-context";
+import type { EnabledConnections } from "@core/chat-ui/chat-shell-context";
 import type { SetupStatus } from "@core/storage/types";
 import { cn } from "@core/theme/utils";
 

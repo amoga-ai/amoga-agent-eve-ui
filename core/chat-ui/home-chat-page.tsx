@@ -6,14 +6,14 @@ import {
   ComposerFooterControls,
   ErrorToast,
   type AgentChatControllerStatus,
-} from "@/app/_components/agent-chat";
-import { useChatShell } from "@/app/_components/chat-shell-context";
-import { ChatComposer } from "@/components/chat/composer";
-import { TemplateFooterLinks } from "@/components/chat/template-footer-links";
-import { getChatMessageLengthError } from "@/lib/chat/limits";
-import { createProvisionalChatId, writePendingChatMessage } from "@/lib/chat/provisional-chat";
+} from "@core/chat-ui/agent-chat";
+import { useChatShell } from "@core/chat-ui/chat-shell-context";
+import { ChatComposer } from "@core/chat-ui/components/composer";
+import { TemplateFooterLinks } from "@core/chat-ui/components/template-footer-links";
+import { getChatMessageLengthError } from "@core/chat-ui/lib/limits";
+import { createProvisionalChatId, writePendingChatMessage } from "@core/chat-ui/lib/provisional-chat";
 import type { SetupStatus } from "@core/storage/types";
-import { AgentWelcome } from "@/components/chat/agent-welcome";
+import { AgentWelcome } from "@core/chat-ui/components/agent-welcome";
 import { useSelectedAgentId } from "@plugins/agents/registry/selected-agent";
 
 const IDLE_CONTROLLER_STATUS: AgentChatControllerStatus = {

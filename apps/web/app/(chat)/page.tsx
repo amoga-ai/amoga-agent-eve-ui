@@ -1,4 +1,4 @@
-import { HomeChatPage } from "@/app/_components/home-chat-page";
+import { HomeChatPage } from "@core/chat-ui/home-chat-page";
 
 export default function Page() {
   return <HomeChatPage />;

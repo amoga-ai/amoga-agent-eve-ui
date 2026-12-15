@@ -20,17 +20,17 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useChatShell, type EnabledConnections } from "@/app/_components/chat-shell-context";
+import { useChatShell, type EnabledConnections } from "@core/chat-ui/chat-shell-context";
 import {
   ChatConversation,
   ChatConversationContent,
   ChatScrollButton,
-} from "@/components/chat/conversation";
-import { IntegrationsMenu } from "@/components/chat/integrations-menu";
+} from "@core/chat-ui/components/conversation";
+import { IntegrationsMenu } from "@core/chat-ui/components/integrations-menu";
 import { AgentMessage } from "@core/renderer/message";
 import { Button } from "@core/theme/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@core/theme/ui/tooltip";
-import { getChatMessageLengthError } from "@/lib/chat/limits";
+import { getChatMessageLengthError } from "@core/chat-ui/lib/limits";
 import {
   appendClientChatEvent,
   checkClientSendLimit,
@@ -41,8 +41,8 @@ import {
   saveClientChatSnapshot,
 } from "@/lib/chat/persistence-client";
 import type { ActiveChat, SetupStatus } from "@core/storage/types";
-import { AgentSelector } from "@/components/chat/agent-selector";
-import { AgentWelcome } from "@/components/chat/agent-welcome";
+import { AgentSelector } from "@core/chat-ui/components/agent-selector";
+import { AgentWelcome } from "@core/chat-ui/components/agent-welcome";
 import { FlightChatProvider, getFlightChatState } from "@plugins/agents/eve-agents/flight-booking/ui/flight-chat-context";
 import { AgentUiModeContext, getAgentUiMode, useAgentUiMode } from "@plugins/agents/registry/use-agent-ui-mode";
 

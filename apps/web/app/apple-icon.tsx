@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { EveImageMark } from "./_components/eve-image-mark";
+import { EveImageMark } from "@core/chat-ui/eve-image-mark";
 
 export const size = {
   width: 180,

@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { AgentChatRouteSync } from "@/app/_components/agent-chat-route-sync";
-import { SessionChatPage } from "@/app/_components/session-chat-page";
-import { isProvisionalChatId } from "@/lib/chat/provisional-chat";
+import { AgentChatRouteSync } from "@core/chat-ui/agent-chat-route-sync";
+import { SessionChatPage } from "@core/chat-ui/session-chat-page";
+import { isProvisionalChatId } from "@core/chat-ui/lib/provisional-chat";
 import { getChatForUser } from "@core/storage/db/queries";
 import { getServerViewer } from "@core/auth/session";
 import { getSetupStatus } from "@core/auth/setup";

@@ -20,10 +20,10 @@ import {
   ChatShellProvider,
   useChatShell,
   type EnabledConnections,
-} from "@/app/_components/chat-shell-context";
+} from "@core/chat-ui/chat-shell-context";
 import { AuthDisplayLoggedOut } from "@core/auth/components/auth-display";
 import { SignInModal } from "@core/auth/components/sign-in-modal";
-import { ChatSidebar } from "@/components/chat/sidebar";
+import { ChatSidebar } from "@core/chat-ui/components/sidebar";
 import { Button } from "@core/theme/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@core/theme/ui/tooltip";
 import {
@@ -31,7 +31,7 @@ import {
   serializeSidebarOpen,
   SIDEBAR_COOKIE_MAX_AGE,
   SIDEBAR_COOKIE_NAME,
-} from "@/lib/chat/sidebar-state";
+} from "@core/chat-ui/lib/sidebar-state";
 import { deleteClientChat, listClientChats } from "@/lib/chat/persistence-client";
 import type { ChatListItem, SetupStatus, Viewer } from "@core/storage/types";
 import { cn } from "@core/theme/utils";
