@@ -1,0 +1,9 @@
+{
+  "name": "agents",
+  "type": "core-addon",
+  "version": "0.1.0",
+  "description": "Add and list agents. Holds the registry and adapters (eve, ai-sdk, ag-ui, ai-api).",
+  "status": "active",
+  "agentTypes": ["ai-sdk-agents", "eve-agents", "external-agents"],
+  "adapters": { "eve": "active", "ai-sdk": "planned", "ag-ui": "planned", "ai-api": "planned" }
+}

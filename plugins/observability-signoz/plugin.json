@@ -1,0 +1,7 @@
+{
+  "name": "observability-signoz",
+  "type": "core-addon",
+  "version": "0.1.0",
+  "description": "Chat telemetry to SigNoz (OpenTelemetry).",
+  "status": "planned"
+}

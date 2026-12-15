@@ -1,0 +1,7 @@
+{
+  "name": "mobile-apps",
+  "type": "core-addon",
+  "version": "0.1.0",
+  "description": "Expo mobile app and download links.",
+  "status": "planned"
+}
