@@ -4,12 +4,12 @@ import { Button } from "@ui-sdk/react/button";
 import { Separator } from "@ui-sdk/react/separator";
 import type { EveToolPart } from "eve/react";
 import type { ReactNode } from "react";
-import type { AgentAnswer } from "@/components/chat/message";
-import { FlightResults } from "@/components/flight/flight-results";
-import "@/styles/ui-sdk/tokens.css";
-import "@/styles/ui-sdk/base.css";
-import "@/styles/ui-sdk/button.css";
-import "@/styles/ui-sdk/separator.css";
+import type { AgentAnswer } from "../../../../../core/renderer/message";
+import { FlightResults } from "./flight-results";
+import "../../../../../core/theme/ui-sdk/tokens.css";
+import "../../../../../core/theme/ui-sdk/base.css";
+import "../../../../../core/theme/ui-sdk/button.css";
+import "../../../../../core/theme/ui-sdk/separator.css";
 
 type Answer = (responses: readonly AgentAnswer[]) => void | Promise<void>;
 

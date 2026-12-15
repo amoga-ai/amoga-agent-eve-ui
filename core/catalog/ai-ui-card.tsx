@@ -1,4 +1,4 @@
-// components/ai-ui/ai-ui-card.tsx: draws an AI-generated json-render spec (from the agent's render_ui tool) with UI SDK components and the theme.
+// core/catalog/ai-ui-card.tsx: draws an AI-generated json-render spec (from the agent's render_ui tool) with UI SDK components and the theme.
 "use client";
 
 import { JSONUIProvider, Renderer, defineRegistry } from "@json-render/react";
@@ -8,10 +8,10 @@ import { Button } from "@ui-sdk/react/button";
 import { Separator } from "@ui-sdk/react/separator";
 import { createContext, useContext, type ReactNode } from "react";
 import { z } from "zod";
-import "@/styles/ui-sdk/tokens.css";
-import "@/styles/ui-sdk/base.css";
-import "@/styles/ui-sdk/button.css";
-import "@/styles/ui-sdk/separator.css";
+import "../theme/ui-sdk/tokens.css";
+import "../theme/ui-sdk/base.css";
+import "../theme/ui-sdk/button.css";
+import "../theme/ui-sdk/separator.css";
 
 // Same blocks as the agent's ui-catalog.ts.
 const catalog = defineCatalog(schema, {

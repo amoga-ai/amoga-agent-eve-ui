@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import "@/styles/ui-sdk/tokens.css";
-import "@/styles/ui-sdk/base.css";
+import "@core/theme/ui-sdk/tokens.css";
+import "@core/theme/ui-sdk/base.css";
 import { AdminHeader } from "@/components/admin/admin-header";
 
 type Run = {

@@ -2,9 +2,9 @@
 
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useState } from "react";
-import "@/styles/ui-sdk/tokens.css";
-import "@/styles/ui-sdk/base.css";
-import "@/styles/ui-sdk/button.css";
+import "@core/theme/ui-sdk/tokens.css";
+import "@core/theme/ui-sdk/base.css";
+import "@core/theme/ui-sdk/button.css";
 import { syncSelectedAgent } from "@plugins/agents/registry/selected-agent";
 
 type AgentSummary = {

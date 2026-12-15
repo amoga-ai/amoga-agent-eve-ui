@@ -11,14 +11,14 @@ import {
 } from "@ui-sdk/react/segmented-control";
 import { CheckIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import type { AgentAnswer } from "@/components/chat/message";
-import { useFlightChat } from "@/components/flight/flight-chat-context";
-import "@/styles/ui-sdk/tokens.css";
-import "@/styles/ui-sdk/base.css";
-import "@/styles/ui-sdk/listbox.css";
-import "@/styles/ui-sdk/button.css";
-import "@/styles/ui-sdk/input.css";
-import "@/styles/ui-sdk/segmented-control.css";
+import type { AgentAnswer } from "../../../../../core/renderer/message";
+import { useFlightChat } from "./flight-chat-context";
+import "../../../../../core/theme/ui-sdk/tokens.css";
+import "../../../../../core/theme/ui-sdk/base.css";
+import "../../../../../core/theme/ui-sdk/listbox.css";
+import "../../../../../core/theme/ui-sdk/button.css";
+import "../../../../../core/theme/ui-sdk/input.css";
+import "../../../../../core/theme/ui-sdk/segmented-control.css";
 
 type Flight = {
   flightNumber: string;

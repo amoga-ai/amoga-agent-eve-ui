@@ -9,10 +9,10 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminHeader } from "@/components/admin/admin-header";
-import "@/styles/ui-sdk/tokens.css";
-import "@/styles/ui-sdk/base.css";
-import "@/styles/ui-sdk/button.css";
-import "@/styles/ui-sdk/segmented-control.css";
+import "@core/theme/ui-sdk/tokens.css";
+import "@core/theme/ui-sdk/base.css";
+import "@core/theme/ui-sdk/button.css";
+import "@core/theme/ui-sdk/segmented-control.css";
 
 type Run = {
   id: string;

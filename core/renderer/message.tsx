@@ -3,15 +3,15 @@
 import type { EveToolPart, EveMessage, EveMessagePart } from "eve/react";
 import { ChevronDownIcon, ChevronRightIcon, CheckIcon, Loader2Icon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Markdown } from "@/components/chat/markdown";
-import { Button } from "@core/theme/ui/button";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@core/theme/ui/collapsible";
-import { Input } from "@core/theme/ui/input";
-import { cn } from "@core/theme/utils";
-import { FlightToolCard, isFlightCard } from "@/components/flight/flight-cards";
-import { AiUiCard } from "@/components/ai-ui/ai-ui-card";
+import { Markdown } from "./markdown";
+import { Button } from "../theme/ui/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../theme/ui/collapsible";
+import { Input } from "../theme/ui/input";
+import { cn } from "../theme/utils";
+import { FlightToolCard, isFlightCard } from "../../plugins/agents/eve-agents/flight-booking/ui/flight-cards";
+import { AiUiCard } from "../catalog/ai-ui-card";
 import { useContext } from "react";
-import { AgentUiModeContext } from "@plugins/agents/registry/use-agent-ui-mode";
+import { AgentUiModeContext } from "../../plugins/agents/registry/use-agent-ui-mode";
 
 const STREAM_TEXT_TICK_MS = 60;
 const STREAM_TEXT_CACHE_LIMIT = 40;
