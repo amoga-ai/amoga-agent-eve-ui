@@ -16,6 +16,8 @@ Version: 0.1.0 · Updated: 2026-12-15
 | plugins/*/plugin.json | Plugin manifest | name, type, version, status | 0.1.0 | Initial |
 | agent-plugins/ | Skills and tools packs | Agent Plugins spec v1 | 0.1.0 | Initial |
 | apps/web/config/agent-settings.json | Agent registry and users | No secrets (env names only) | 0.1.0 | Existing |
+| config/plugins.json | Installed plugins and status | Points to the agent registry | 0.1.0 | Initial |
+| docs/deploy.md | Coolify deploy guide | Replaces the Vercel guide | 0.1.0 | Initial |
 | docs/STRUCTURE.md | This file | Update with every structure change | 0.1.0 | Initial |
 | CHANGELOG.md | Version history | One entry per release | 0.1.0 | Initial |
 
@@ -23,4 +25,4 @@ Version: 0.1.0 · Updated: 2026-12-15
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-15 | amogaaichat structure added (docs, manifests); AI UI mode switch |
+| 0.1.0 | 2026-12-15 | amogaaichat structure added (docs, manifests); AI UI mode switch; removed template leftovers (demo agent, Vercel files and docs) |
