@@ -38,7 +38,7 @@
       "id": "flight-agui",
       "name": "Flight Booking (AG-UI)",
       "description": "Same flight agent over AG-UI (test).",
-      "url": "http://localhost:2004",
+      "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
       "backend": "ag-ui",
       "auth": { "type": "basic", "user": "admin", "passwordEnv": "FLIGHT_AGENT_PASSWORD" },
       "channels": ["web"],
