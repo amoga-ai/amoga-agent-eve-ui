@@ -35,6 +35,17 @@
       ]
     },
     {
+      "id": "flight-agui",
+      "name": "Flight Booking (AG-UI)",
+      "description": "Same flight agent over AG-UI (test).",
+      "url": "http://localhost:2004",
+      "backend": "ag-ui",
+      "auth": { "type": "basic", "user": "admin", "passwordEnv": "FLIGHT_AGENT_PASSWORD" },
+      "channels": ["web"],
+      "ui": { "mode": "fixed" },
+      "allowedUsers": ["*"]
+    },
+    {
       "id": "personal",
       "name": "Personal Agent",
       "description": "Your personal assistant.",

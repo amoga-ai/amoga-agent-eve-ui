@@ -24,6 +24,8 @@ const agentSchema = z.object({
   ui: z
     .object({ mode: z.enum(["fixed", "ai"]).default("fixed") })
     .default({ mode: "fixed" }),
+  backend: z.enum(["eve", "ag-ui"]).default("eve"),
+  agui: z.object({ path: z.string().startsWith("/").default("/agui") }).default({ path: "/agui" }),
   allowedUsers: z.array(z.string().min(1)).min(1),
   apiKeys: z
     .array(z.object({ label: z.string().min(1), keyEnv: z.string().min(1) }))

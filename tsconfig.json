@@ -1,0 +1,4 @@
+{
+  "//": "Editor support for core/ and plugins/. The build and typecheck use apps/web/tsconfig.json.",
+  "extends": "./apps/web/tsconfig.json"
+}
