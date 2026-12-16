@@ -46,6 +46,19 @@
       "allowedUsers": ["*"]
     },
     {
+      "id": "woo-sales",
+      "name": "Woo Sales (bot)",
+      "description": "Daily sales summary and top orders. No AI.",
+      "url": "http://pikdnbzyajydauumkaievyyi.72.60.234.126.sslip.io",
+      "urlEnv": "AGENT_WOO_SALES_URL",
+      "backend": "ag-ui",
+      "auth": { "type": "basic", "user": "admin", "passwordEnv": "WOO_SALES_AGENT_PASSWORD" },
+      "channels": ["web"],
+      "welcome": { "title": "Woo Sales", "prompts": ["Daily sales"] },
+      "ui": { "mode": "fixed" },
+      "allowedUsers": ["*"]
+    },
+    {
       "id": "personal",
       "name": "Personal Agent",
       "description": "Your personal assistant.",
