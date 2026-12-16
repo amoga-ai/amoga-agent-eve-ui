@@ -110,6 +110,19 @@ function AgentMessageParts({
   const hasAiUi = uiMode === "ai" || parts.some((p) => p.type === "tool" && p.name === "render_ui");
   const agentUis = useAgentUis();
   parts.forEach((part, index) => {
+    if ((part as { type: string }).type === "interaction") {
+      flushTools();
+      const interaction = part as unknown as NonNullable<EveToolPart["interaction"]>;
+      pendingCards.push(
+        <StandaloneQuestion
+          canRespond={canRespond}
+          interaction={interaction}
+          key={`interaction:${interaction.interactionId}`}
+          onAnswers={onAnswers}
+        />,
+      );
+      return;
+    }
     if (part.type === "tool" && part.name === "render_ui") {
       flushTools();
       if (part.state === "completed") {
@@ -578,6 +591,30 @@ function ToolPayload({
       >
         {formatPayload(value)}
       </pre>
+    </div>
+  );
+}
+
+// Standalone question card: reuses the approval buttons / text box; keeps the question shown after answering.
+function StandaloneQuestion({
+  canRespond,
+  interaction,
+  onAnswers,
+}: {
+  readonly canRespond: boolean;
+  readonly interaction: NonNullable<EveToolPart["interaction"]>;
+  readonly onAnswers: (responses: readonly AgentAnswer[]) => void | Promise<void>;
+}) {
+  return (
+    <div className="space-y-1">
+      {interaction.answer ? (
+        <p className="text-sm text-muted-foreground">{interaction.request.prompt}</p>
+      ) : null}
+      <InteractionActions
+        canRespond={canRespond}
+        onAnswers={onAnswers}
+        part={{ interaction } as unknown as EveToolPart}
+      />
     </div>
   );
 }

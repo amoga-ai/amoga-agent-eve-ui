@@ -167,7 +167,13 @@ export function useAgUiChat({
               turnId: runId,
               stepIndex: 0,
               status: "open",
-              request: { kind: "approval", prompt: value.prompt ?? "", title: value.title || undefined, options: value.options ?? [] },
+              request: {
+                kind: "approval",
+                prompt: value.prompt ?? "",
+                title: value.title || undefined,
+                options: value.options ?? [],
+                display: value.input === "text" ? "text" : undefined,
+              },
             };
             const part = value.toolCallId ? findTool(value.toolCallId) : undefined;
             if (part) {
@@ -227,19 +233,20 @@ export function useAgUiChat({
   // Answers an approval (Approve / Deny) and streams the resumed run.
   const answer = useCallback(
     async (responses: readonly AgentAnswer[]) => {
-      const response = responses.find((r) => r.optionId);
-      if (!response?.optionId) return;
+      const response = responses.find((r) => r.optionId || r.text?.trim());
+      if (!response) return;
+      const reply = response.optionId ? { optionId: response.optionId } : { text: response.text!.trim() };
       for (const message of messagesRef.current) {
         for (const part of message.parts) {
           const interaction = part.type === "interaction" ? part : part.interaction;
           if (interaction?.interactionId !== response.interactionId) continue;
-          const answered = { ...interaction, answer: { optionId: response.optionId } };
+          const answered = { ...interaction, answer: reply };
           if (part.type === "interaction") Object.assign(part, answered);
           else part.interaction = answered;
         }
       }
       publish();
-      await run({ uiMode, answer: { interactionId: response.interactionId, optionId: response.optionId } });
+      await run({ uiMode, answer: { interactionId: response.interactionId, ...reply } });
     },
     [run, publish, uiMode],
   );
