@@ -1,36 +1,36 @@
-// plugins/agents/registry/use-agent-ui-mode.ts: looks up each agent's UI mode ("fixed" or "ai") once, shared across the page; send code can await it.
+// plugins/agents/registry/use-agent-ui-mode.ts: looks up each agent's UI mode ("fixed" or "ai") and backend ("eve" or "ag-ui") once, shared across the page.
 "use client";
 
-import { useEffect, useState } from "react";
-import { createContext } from "react";
+import { createContext, useEffect, useState } from "react";
 
 export type AgentUiMode = "fixed" | "ai";
+export type AgentBackend = "eve" | "ag-ui";
+type AgentInfo = { mode: AgentUiMode; backend: AgentBackend };
 
-let modesPromise: Promise<Record<string, AgentUiMode>> | null = null;
+let agentsPromise: Promise<Record<string, AgentInfo>> | null = null;
 
-function loadModes(): Promise<Record<string, AgentUiMode>> {
-  if (!modesPromise) {
-    modesPromise = fetch("/api/agents")
+function loadAgents(): Promise<Record<string, AgentInfo>> {
+  if (!agentsPromise) {
+    agentsPromise = fetch("/api/agents")
       .then((res) => (res.ok ? res.json() : []))
-      .then((agents: { id: string; ui?: { mode?: AgentUiMode } }[]) => {
-        const modes: Record<string, AgentUiMode> = {};
+      .then((agents: { id: string; ui?: { mode?: AgentUiMode }; backend?: AgentBackend }[]) => {
+        const info: Record<string, AgentInfo> = {};
         for (const a of Array.isArray(agents) ? agents : []) {
-          modes[a.id] = a.ui?.mode === "ai" ? "ai" : "fixed";
+          info[a.id] = { mode: a.ui?.mode === "ai" ? "ai" : "fixed", backend: a.backend === "ag-ui" ? "ag-ui" : "eve" };
         }
-        return modes;
+        return info;
       })
-      .catch((): Record<string, AgentUiMode> => {
-        modesPromise = null; // try again next time
+      .catch((): Record<string, AgentInfo> => {
+        agentsPromise = null; // try again next time
         return {};
       });
   }
-  return modesPromise;
+  return agentsPromise;
 }
 
 // Waits for the agent's UI mode. Use before sending a message.
 export async function getAgentUiMode(agentId: string): Promise<AgentUiMode> {
-  const modes = await loadModes();
-  return modes[agentId] ?? "fixed";
+  return (await loadAgents())[agentId]?.mode ?? "fixed";
 }
 
 // The agent's UI mode for rendering; "fixed" until loaded.
@@ -46,6 +46,22 @@ export function useAgentUiMode(agentId: string): AgentUiMode {
     };
   }, [agentId]);
   return mode;
+}
+
+// The agent's backend; null until loaded, so nothing is sent to the wrong adapter.
+export function useAgentBackend(agentId: string): AgentBackend | null {
+  const [backend, setBackend] = useState<AgentBackend | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    setBackend(null);
+    void loadAgents().then((info) => {
+      if (!cancelled) setBackend(info[agentId]?.backend ?? "eve");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [agentId]);
+  return backend;
 }
 
 export const AgentUiModeContext = createContext<AgentUiMode>("fixed");

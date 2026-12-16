@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Roboto, Playfair_Display, Fira_Code } from "next/font/google";
 import type { ReactNode } from "react";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AuthDisplayPreHydrationHead } from "@core/auth/components/auth-display";
 import { ThemeProvider } from "@core/theme/theme-provider";
 import { TooltipProvider } from "@core/theme/ui/tooltip";
+import { AgentUis } from "./agent-uis";
 import "./globals.css";
 
 const title = "amogaaichat";
@@ -102,10 +101,10 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
       </head>
       <body className={`${roboto.className} antialiased`}>
         <ThemeProvider>
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            <AgentUis>{children}</AgentUis>
+          </TooltipProvider>
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

@@ -44,7 +44,13 @@ import type { ActiveChat, SetupStatus } from "@core/storage/types";
 import { AgentSelector } from "@core/chat-ui/components/agent-selector";
 import { AgentWelcome } from "@core/chat-ui/components/agent-welcome";
 import { AgentUiWrappers } from "@core/renderer/agent-ui-registry";
-import { AgentUiModeContext, getAgentUiMode, useAgentUiMode } from "@plugins/agents/registry/use-agent-ui-mode";
+import {
+  AgentUiModeContext,
+  getAgentUiMode,
+  useAgentBackend,
+  useAgentUiMode,
+} from "@plugins/agents/registry/use-agent-ui-mode";
+import { AgUiChatSession } from "@plugins/agents/adapters/ag-ui/agui-chat-session";
 
 export type DraftHandlers = {
   readonly clearDraft: () => void;
@@ -76,7 +82,8 @@ function isAbortError(error: unknown) {
   return error instanceof Error && error.name === "AbortError";
 }
 
-export function AgentChatSession({
+// Eve runtime: chat with an Eve agent through the Eve client (native).
+function EveChatSession({
   agentId,
   activeChat,
   chatId,
@@ -867,7 +874,7 @@ function useThinkingPresence(active: boolean) {
   return { isVisible, shouldRender };
 }
 
-function ThinkingMessage({ isVisible }: { readonly isVisible: boolean }) {
+export function ThinkingMessage({ isVisible }: { readonly isVisible: boolean }) {
   return (
     <article
       aria-live={isVisible ? "polite" : "off"}
@@ -884,11 +891,11 @@ function ThinkingMessage({ isVisible }: { readonly isVisible: boolean }) {
   );
 }
 
-function SessionHeader() {
+export function SessionHeader() {
   return <div className="h-12 shrink-0" />;
 }
 
-function BlankChatBody() {
+export function BlankChatBody() {
   return <div className="min-h-0 flex-1" />;
 }
 
@@ -1022,4 +1029,13 @@ function getMessageText(message: EveMessage) {
     .trim();
 
   return text || null;
+}
+
+export type AgentChatSessionProps = Parameters<typeof EveChatSession>[0];
+
+// Picks the chat runtime from the agent's backend: Eve (native) or AG-UI.
+export function AgentChatSession(props: AgentChatSessionProps) {
+  const backend = useAgentBackend(props.agentId);
+  if (backend === null) return null;
+  return backend === "ag-ui" ? <AgUiChatSession {...props} /> : <EveChatSession {...props} />;
 }
