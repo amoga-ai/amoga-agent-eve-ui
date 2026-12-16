@@ -1,15 +1,14 @@
 "use client";
 
 import { Button } from "@ui-sdk/react/button";
-import { Separator } from "@ui-sdk/react/separator";
 import type { EveToolPart } from "eve/react";
-import type { ReactNode } from "react";
 import type { AgentAnswer } from "../../../../../core/renderer/message";
 import { FlightResults } from "./flight-results";
 import "../../../../../core/theme/ui-sdk/tokens.css";
 import "../../../../../core/theme/ui-sdk/base.css";
 import "../../../../../core/theme/ui-sdk/button.css";
 import "../../../../../core/theme/ui-sdk/separator.css";
+import { Card, Rows } from "../../../../../core/renderer/ui-sdk-card";
 
 type Answer = (responses: readonly AgentAnswer[]) => void | Promise<void>;
 
@@ -45,34 +44,7 @@ function seatLabel(seat?: string) {
   return seat ? seat[0].toUpperCase() + seat.slice(1) : undefined;
 }
 
-function Card({ title, children }: { readonly title: string; readonly children: ReactNode }) {
-  return (
-    <div data-example className="my-3 max-w-md">
-      <div data-slot="card">
-        <div data-slot="stack" className="w-full">
-          <strong>{title}</strong>
-          <Separator />
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function Rows({ rows }: { readonly rows: readonly [string, ReactNode | undefined][] }) {
-  return (
-    <dl>
-      {rows
-        .filter(([, value]) => value !== undefined && value !== null && value !== "")
-        .map(([label, value]) => (
-          <div key={label}>
-            <dt style={{ color: "var(--muted-foreground)" }}>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-    </dl>
-  );
-}
 
 type BookingInput = { flightNumber: string; passengerName: string; price: number; seatPreference: string };
 type BookingOutput = { confirmationNumber: string; flightNumber: string; passengerName: string; seatNumber: string };

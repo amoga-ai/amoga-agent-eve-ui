@@ -1,7 +1,8 @@
 "use client";
-// Woo sales bot card: daily totals and top orders from the daily-sales botflow.
+// Woo sales bot card (UI SDK): daily totals and top orders from the daily-sales botflow.
 import type { EveToolPart } from "eve/react";
 import type { AgentToolCardProps } from "../../../../../core/renderer/agent-ui-registry";
+import { Card, Rows } from "../../../../../core/renderer/ui-sdk-card";
 
 type TopOrder = { id: number; status: string; total: number; payment: string; items: number };
 type DailySales = {
@@ -31,14 +32,7 @@ function money(amount: number | undefined, currency?: string) {
   }
 }
 
-function Tile({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-md border border-border bg-muted/30 px-3 py-2">
-      <p className="text-[11px] text-muted-foreground">{label}</p>
-      <p className="text-base font-semibold">{value}</p>
-    </div>
-  );
-}
+const capitalize = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 export function DailySalesCard({ part }: AgentToolCardProps) {
   const data = unwrap(part.output);
@@ -46,47 +40,31 @@ export function DailySalesCard({ part }: AgentToolCardProps) {
   const orders = data.topOrders ?? [];
 
   return (
-    <div className="my-2 w-full max-w-2xl space-y-3 rounded-lg border border-border bg-background p-4 shadow-sm">
-      <p className="text-sm font-semibold">Daily sales · {data.date}</p>
+    <>
+      <Card title={`Daily sales · ${data.date ?? ""}`}>
+        <Rows
+          rows={[
+            ["Revenue", money(s?.revenue, data.currency)],
+            ["Orders", String(s?.orders ?? 0)],
+            ["Items", String(s?.items ?? 0)],
+            ["Avg order", money(s?.averageOrder, data.currency)],
+            ["Refunds", s?.refunds ? money(s.refunds, data.currency) : undefined],
+          ]}
+        />
+      </Card>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <Tile label="Revenue" value={money(s?.revenue, data.currency)} />
-        <Tile label="Orders" value={s?.orders ?? 0} />
-        <Tile label="Items" value={s?.items ?? 0} />
-        <Tile label="Avg order" value={money(s?.averageOrder, data.currency)} />
-      </div>
-
-      {s?.refunds ? <p className="text-xs text-muted-foreground">Refunds: {money(s.refunds, data.currency)}</p> : null}
-
-      {orders.length ? (
-        <div className="overflow-x-auto">
-          <p className="mb-1 text-xs font-medium text-muted-foreground">Top orders</p>
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-muted-foreground">
-              <tr>
-                <th className="py-1 pr-3 font-medium">Order</th>
-                <th className="py-1 pr-3 font-medium">Status</th>
-                <th className="py-1 pr-3 font-medium">Payment</th>
-                <th className="py-1 pr-3 text-right font-medium">Items</th>
-                <th className="py-1 text-right font-medium">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {orders.map((o) => (
-                <tr className="border-t border-border/60" key={o.id}>
-                  <td className="py-1 pr-3">#{o.id}</td>
-                  <td className="py-1 pr-3 capitalize">{o.status}</td>
-                  <td className="py-1 pr-3">{o.payment}</td>
-                  <td className="py-1 pr-3 text-right">{o.items}</td>
-                  <td className="py-1 text-right font-medium">{money(o.total, data.currency)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <p className="text-sm text-muted-foreground">No orders on this day.</p>
-      )}
-    </div>
+      <Card title="Top orders">
+        {orders.length ? (
+          <Rows
+            rows={orders.map((o) => [
+              `#${o.id} · ${capitalize(o.status)} · ${o.payment} · ${o.items} item${o.items === 1 ? "" : "s"}`,
+              money(o.total, data.currency),
+            ])}
+          />
+        ) : (
+          <p style={{ color: "var(--muted-foreground)" }}>No orders on this day.</p>
+        )}
+      </Card>
+    </>
   );
 }

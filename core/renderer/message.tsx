@@ -12,6 +12,11 @@ import { useAgentUis } from "./agent-ui-registry";
 import { AiUiCard } from "../catalog/ai-ui-card";
 import { useContext } from "react";
 import { AgentUiModeContext } from "../../plugins/agents/registry/use-agent-ui-mode";
+import { Button as UiButton } from "@ui-sdk/react/button";
+import { Input as UiInput } from "@ui-sdk/react/input";
+import { Card as UiCard } from "./ui-sdk-card";
+import "../theme/ui-sdk/button.css";
+import "../theme/ui-sdk/input.css";
 
 const STREAM_TEXT_TICK_MS = 60;
 const STREAM_TEXT_CACHE_LIMIT = 40;
@@ -605,17 +610,64 @@ function StandaloneQuestion({
   readonly interaction: NonNullable<EveToolPart["interaction"]>;
   readonly onAnswers: (responses: readonly AgentAnswer[]) => void | Promise<void>;
 }) {
+  const [text, setText] = useState("");
+  const { request, answer } = interaction;
+  const options = request.options ?? [];
+  const isText = options.length === 0 || request.display === "text";
+  const chosen = options.find((o) => o.id === answer?.optionId);
+
+  const sendText = () => {
+    const value = text.trim();
+    if (!value) return;
+    void onAnswers([{ interactionId: interaction.interactionId, text: value }]);
+    setText("");
+  };
+
   return (
-    <div className="space-y-1">
-      {interaction.answer ? (
-        <p className="text-sm text-muted-foreground">{interaction.request.prompt}</p>
-      ) : null}
-      <InteractionActions
-        canRespond={canRespond}
-        onAnswers={onAnswers}
-        part={{ interaction } as unknown as EveToolPart}
-      />
-    </div>
+    <UiCard title={request.prompt}>
+      {answer ? (
+        <p>
+          <span style={{ color: "var(--muted-foreground)" }}>Answer: </span>
+          <strong>{chosen?.label ?? answer.text ?? answer.optionId}</strong>
+        </p>
+      ) : (
+        <>
+          {options.length ? (
+            <div className="flex flex-wrap gap-2">
+              {options.map((option) => (
+                <UiButton
+                  data-variant={option.style === "danger" ? "destructive" : "solid"}
+                  disabled={!canRespond}
+                  key={option.id}
+                  onClick={() => void onAnswers([{ interactionId: interaction.interactionId, optionId: option.id }])}
+                >
+                  {option.label}
+                </UiButton>
+              ))}
+            </div>
+          ) : null}
+          {isText ? (
+            <div className="flex gap-2">
+              <UiInput
+                disabled={!canRespond}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    sendText();
+                  }
+                }}
+                onValueChange={(value) => setText(value)}
+                placeholder="Type your answer"
+                value={text}
+              />
+              <UiButton data-variant="solid" disabled={!canRespond || !text.trim()} onClick={sendText}>
+                Reply
+              </UiButton>
+            </div>
+          ) : null}
+        </>
+      )}
+    </UiCard>
   );
 }
 
