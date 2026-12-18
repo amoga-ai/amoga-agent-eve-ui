@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 const SELECTED_KEY = "amoga-agent-ui:selected-agent";
 const CHAT_AGENTS_KEY = "amoga-agent-ui:chat-agents";
-export const DEFAULT_AGENT_ID = "data-analyst";
+export const DEFAULT_AGENT_ID = "flight";
 
 const listeners = new Set<() => void>();
 

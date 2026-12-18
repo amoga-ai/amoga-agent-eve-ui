@@ -39,6 +39,7 @@
       "name": "Flight Booking (AG-UI)",
       "description": "Same flight agent over AG-UI (test).",
       "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
+      "urlEnv": "AGENT_FLIGHT_URL",
       "backend": "ag-ui",
       "auth": { "type": "basic", "user": "admin", "passwordEnv": "FLIGHT_AGENT_PASSWORD" },
       "channels": ["web"],
@@ -49,7 +50,7 @@
       "id": "woo-sales",
       "name": "Woo Sales (bot)",
       "description": "Daily sales summary and top orders. No AI.",
-      "url": "http://pikdnbzyajydauumkaievyyi.72.60.234.126.sslip.io",
+      "url": "https://pikdnbzyajydauumkaievyyi.72.60.234.126.sslip.io",
       "urlEnv": "AGENT_WOO_SALES_URL",
       "backend": "ag-ui",
       "auth": { "type": "basic", "user": "admin", "passwordEnv": "WOO_SALES_AGENT_PASSWORD" },
@@ -59,24 +60,23 @@
       "allowedUsers": ["*"]
     },
     {
-      "id": "personal",
-      "name": "Personal Agent",
-      "description": "Your personal assistant.",
-      "url": "http://vo4r5dguerfbgsdirmqzav3u.72.60.234.126.sslip.io",
-      "urlEnv": "AGENT_PERSONAL_URL",
-      "uuid": "16bf7f23-2ffb-4c31-ab4f-4b9ede4f69ae",
-      "workflowDbEnv": "AGENTS_WORKFLOW_DB_URL",
-      "workflowPrefix": "personal_",
-      "auth": {
-        "type": "basic",
-        "user": "admin",
-        "passwordEnv": "PERSONAL_AGENT_PASSWORD"
-      },
+      "id": "sales-analyst",
+      "name": "Woo Sales Analyst (AI)",
+      "description": "Ask about sales, orders, products and customers. AI with the Woo MCP server.",
+      "url": "https://sales-analyst.210.187.18.139.sslip.io",
+      "urlEnv": "AGENT_SALES_ANALYST_URL",
+      "backend": "ag-ui",
+      "auth": { "type": "basic", "user": "admin", "passwordEnv": "SALES_ANALYST_AGENT_PASSWORD" },
       "channels": ["web"],
       "welcome": {
-        "title": "Personal assistant",
-        "prompts": ["What can you help me with?", "Remind me what we talked about last time"]
+        "title": "Woo Sales Analyst",
+        "prompts": [
+          "How were sales this month?",
+          "Show the top 5 orders",
+          "How many orders are still processing?"
+        ]
       },
+      "ui": { "mode": "fixed" },
       "allowedUsers": ["*"]
     }
   ]
